@@ -24,7 +24,7 @@ export default function StorySection() {
               <span className="block text-primarymain">Developers love.</span>
             </h2>
 
-            <div className="mt-8 space-y-5 text-base leading-relaxed text-gray-600">
+            <div className="mt-8 space-y-5 text-base leading-relaxed text-foreground">
               <p>
                 Born out of frustration with repetitive boilerplate setup, Next.js Boilerplate
                 started as an internal tool. We were tired of spending weeks on authentication,

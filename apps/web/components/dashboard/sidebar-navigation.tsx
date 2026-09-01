@@ -60,7 +60,7 @@ interface NavItem {
 
 const navigation: NavItem[] = [
   { name: "Overview", href: "/dashboard", icon: LayoutDashboard, permission: "dashboard.view_stats" },
-  { name: "Domains", href: "/dashboard/domains", icon: Globe, permission: "domain.read" },
+  { name: "Users", href: "/dashboard/users", icon: Users, permission: "user.read" },
   {
     name: "Content",
     icon: FileText,
@@ -74,47 +74,27 @@ const navigation: NavItem[] = [
       { name: "Brands", href: "/dashboard/brands", icon: Star, permission: "brand.read" },
     ],
   },
-  { name: "Inquiries", href: "/dashboard/inquiries", icon: MessageSquare, permission: "inquiry.read" },
   { name: "Navigation", href: "/dashboard/navigation", icon: Menu, permission: "navigation.read" },
-  { name: "Users", href: "/dashboard/users", icon: Users, permission: "user.read" },
   { name: "Role Permissions", href: "/dashboard/role-permissions", icon: Shield },
+  // { name: "Domains", href: "/dashboard/domains", icon: Globe, permission: "domain.read" },
+  { name: "Inquiries", href: "/dashboard/inquiries", icon: MessageSquare, permission: "inquiry.read" },
   {
     name: "SEO",
     icon: Search,
     permissions: ["seo.read", "page_seo.read", "redirect.read"],
     children: [
-      {
-        name: "SEO & Analytics",
-        href: "/dashboard/seo",
-        icon: Search,
-        permission: "seo.read",
-      },
-      {
-        name: "Page SEO",
-        href: "/dashboard/page-seo",
-        icon: FileCode,
-        permission: "page_seo.read",
-      },
-      {
-        name: "Redirects",
-        href: "/dashboard/redirects",
-        icon: ArrowRightLeft,
-        permission: "redirect.read",
-      },
+      { name: "SEO & Analytics", href: "/dashboard/seo", icon: Search, permission: "seo.read" },
+      { name: "Page SEO", href: "/dashboard/page-seo", icon: FileCode, permission: "page_seo.read" },
+      { name: "Redirects", href: "/dashboard/redirects", icon: ArrowRightLeft, permission: "redirect.read" },
     ],
   },
-  { name: "Payment Settings", href: "/dashboard/payment-settings", icon: CreditCard, permission: "payment_settings.read" },
+  // { name: "Payment Settings", href: "/dashboard/payment-settings", icon: CreditCard, permission: "payment_settings.read" },
   {
     name: "Settings",
     icon: Building2,
     permissions: ["company_profile.read"],
     children: [
-      {
-        name: "Company Profile",
-        href: "/dashboard/company-profile",
-        icon: Building2,
-        permission: "company_profile.read",
-      },
+      { name: "Company Profile", href: "/dashboard/company-profile", icon: Building2, permission: "company_profile.read" },
     ],
   },
 ];

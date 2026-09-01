@@ -77,17 +77,17 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   return (
     <article className="min-h-screen bg-background">
       {/* Hero */}
-      <div className="relative bg-gray-950 pt-32 pb-16 sm:pt-40 sm:pb-20">
+      <div className="relative bg-primarymain pt-32 pb-16 sm:pt-40 sm:pb-20">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(120,119,198,0.12),transparent)]" />
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 relative">
           <BackButton />
 
-          <div className="mt-8 flex items-center gap-3 text-sm text-slate-400">
+          <div className="mt-8 flex items-center gap-3 text-sm text-white/70">
             <span className="inline-flex items-center gap-1.5">
               <Calendar className="h-3.5 w-3.5" />
               {formatDate(blog.createdAt)}
             </span>
-            <span className="h-1 w-1 rounded-full bg-slate-600" />
+            <span className="h-1 w-1 rounded-full bg-white/30" />
             <span className="inline-flex items-center gap-1.5">
               <Clock className="h-3.5 w-3.5" />
               {readTime(blog.description || "")}

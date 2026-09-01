@@ -55,7 +55,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
   return (
     <section className="relative overflow-hidden">
       {/* Hero */}
-      <div className="relative bg-slate-900 pt-24 pb-16 sm:pt-32 sm:pb-24">
+      <div className="relative bg-primarymain pt-24 pb-16 sm:pt-32 sm:pb-24">
         {/* Background */}
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-indigo-600/20 blur-3xl" />
@@ -78,7 +78,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               fill
               className="object-cover opacity-20"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/80 to-slate-900/60" />
+            <div className="absolute inset-0 bg-gradient-to-t from-primarymain via-primarymain/80 to-primarymain/60" />
           </div>
         )}
 
@@ -86,7 +86,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           {/* Back link */}
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 text-sm font-medium text-slate-400 transition-colors hover:text-white mb-12"
+            className="inline-flex items-center gap-2 text-sm font-medium text-white/70 transition-colors hover:text-white mb-12"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Services
@@ -105,7 +105,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             </h1>
 
             {service.shortDescription && (
-              <p className="mt-6 text-lg leading-relaxed text-slate-400 max-w-2xl">
+              <p className="mt-6 text-lg leading-relaxed text-foreground max-w-2xl">
                 {service.shortDescription}
               </p>
             )}
