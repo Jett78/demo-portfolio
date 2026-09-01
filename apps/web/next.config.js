@@ -16,19 +16,15 @@ const nextConfig = {
       
       {
         protocol: "https",
-        hostname: "trustablecleaningservices.s3.ap-south-1.amazonaws.com",
+        hostname: "lawsagar.s3.ap-south-1.amazonaws.com",
         port: "",
       },
       {
         protocol: "https",
-        hostname: "images.unsplash.com",
+        hostname: "*",
         port: "",
       },
-      {
-        protocol: "https",
-        hostname: "lh3.googleusercontent.com",
-        port: "",
-      }
+    
     ],
   }
 };

@@ -24,7 +24,10 @@ export function useCrud<T>({
       queryKey: [queryKey, params],
       queryFn: async () => {
         const response = await apiClient<any>(`${endpoint}${queryString}`, { isAuthenticated });
-        return response?.data || [];
+        const raw = response?.data;
+        if (Array.isArray(raw)) return raw;
+        if (raw?.data && Array.isArray(raw.data)) return raw.data;
+        return [];
       },
     });
   };

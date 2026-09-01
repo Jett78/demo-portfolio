@@ -60,13 +60,11 @@ export class RedirectController {
       success: true,
       statusCode: 200,
       message: 'Redirects fetched successfully',
-      data: {
-        data: result.data.map((r) => new RedirectEntity(r)),
-        total: result.total,
-        skip: result.skip,
-        take: result.take,
-        hasMore: result.hasMore,
-      },
+      data: result.data.map((r) => new RedirectEntity(r)),
+      total: result.total,
+      skip: result.skip,
+      take: result.take,
+      hasMore: result.hasMore,
     };
   }
 
