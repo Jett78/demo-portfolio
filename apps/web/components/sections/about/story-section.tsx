@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Landmark } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export default function StorySection() {
   return (
@@ -16,11 +16,7 @@ export default function StorySection() {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <span className="inline-flex items-center gap-2 rounded-full bg-primarymain/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-primarymain ring-1 ring-inset ring-primarymain/20">
-              <Landmark className="h-3.5 w-3.5" />
-              Our Story
-            </span>
-
+          
             <h2 className="mt-8 text-4xl font-extrabold text-textforeground sm:text-5xl">
               Connecting Nepali talent
               <span className="block text-primarymain">with the world.</span>
@@ -38,11 +34,7 @@ export default function StorySection() {
                 Employment, Nepal. No shortcuts, no hidden charges — just an
                 honest, transparent process from application to deployment.
               </p>
-              <p>
-                Today, we partner with employers across the Gulf, Europe and
-                Asia, and we have helped thousands of Nepali workers build
-                better futures for themselves and their families.
-              </p>
+            
             </div>
 
             <div className="mt-10 grid gap-4 sm:grid-cols-2">
