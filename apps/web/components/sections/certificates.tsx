@@ -26,7 +26,7 @@ const certificates = [
 
 export default function Certificates() {
   return (
-    <section className="border-y border-blue-100 bg-blue-50/50 py-16">
+    <section className="border-y border-primarymain/10 bg-primarymain/5 py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {certificates.map((cert) => (
@@ -34,11 +34,11 @@ export default function Certificates() {
               key={cert.title}
               className="flex items-center gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-gray-950/5"
             >
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-blue-600 to-cyan-500 shadow-lg shadow-blue-500/20">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-primarymain to-secondarymain shadow-lg shadow-primarymain/20">
                 <cert.icon className="h-6 w-6 text-white" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-gray-900">{cert.title}</h3>
+                <h3 className="text-sm font-bold text-textforeground">{cert.title}</h3>
                 <p className="mt-0.5 text-xs leading-relaxed text-gray-500">
                   {cert.description}
                 </p>

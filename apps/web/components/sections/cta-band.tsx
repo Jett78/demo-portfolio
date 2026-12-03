@@ -5,7 +5,7 @@ export default function CtaBand() {
   return (
     <section className="py-24 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-blue-700 via-blue-600 to-cyan-500 px-8 py-16 text-center sm:px-16">
+        <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-primarymain via-primarymain to-secondarymain px-8 py-16 text-center sm:px-16">
           <div
             className="absolute inset-0 opacity-[0.06]"
             style={{
@@ -25,7 +25,7 @@ export default function CtaBand() {
             <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Link
                 href="/jobs"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-blue-700 shadow-lg transition-all duration-300 hover:shadow-xl hover:scale-[1.03]"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-primarymain shadow-lg transition-all duration-300 hover:shadow-xl hover:scale-[1.03]"
               >
                 Browse Jobs
                 <ArrowRight className="h-4 w-4" />

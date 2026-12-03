@@ -35,7 +35,7 @@ export default async function CountriesSection() {
           <span className="text-xs font-bold uppercase tracking-[0.2em] text-primarymain">
             Our Reach
           </span>
-          <h2 className="mt-4 text-3xl font-extrabold text-gray-900 sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-extrabold text-textforeground sm:text-4xl">
             Jobs across the globe
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-gray-600">
@@ -65,7 +65,7 @@ export default async function CountriesSection() {
                       <span className="text-sm font-semibold text-gray-800 group-hover:text-primarymain">
                         {country.name}
                       </span>
-                      <span className="rounded-full bg-blue-50 px-2 py-0.5 text-xs font-bold text-blue-700">
+                      <span className="rounded-full bg-primarymain/5 px-2 py-0.5 text-xs font-bold text-primarymain">
                         {count} {count === 1 ? "job" : "jobs"}
                       </span>
                     </Link>
