@@ -87,8 +87,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   return (
     <article className="min-h-screen bg-background">
       {/* Hero */}
-      <div className="relative bg-primarymain pt-32 pb-16 sm:pt-40 sm:pb-20">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(34,211,238,0.18),transparent)]" />
+      <div className="relative bg-slate-950 pt-32 pb-16 sm:pt-40 sm:pb-20">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(37,99,235,0.25),transparent)]" />
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 relative">
           <BackButton />
 

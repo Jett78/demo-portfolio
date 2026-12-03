@@ -1,37 +1,9 @@
 "use client";
 
-import { motion } from "framer-motion";
+import CountStats from "../count-stats";
 
-const stats = [
-  { value: "15+", label: "Years of Experience" },
-  { value: "36,000+", label: "Workers Deployed" },
-  { value: "300+", label: "Employers Served" },
-  { value: "25+", label: "Active Countries" },
-];
-
+// About page stats — renders the shared CountStats component so the About
+// page and homepage always show the same numbers.
 export default function StatsSection() {
-  return (
-    <section className="relative overflow-hidden bg-primarymain py-20">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(34,211,238,0.18),transparent)]" />
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative">
-        <div className="grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-4">
-          {stats.map((stat, i) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1, duration: 0.5 }}
-              viewport={{ once: true }}
-              className="text-center"
-            >
-              <div className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
-                {stat.value}
-              </div>
-              <div className="mt-2 text-sm font-medium text-white">{stat.label}</div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+  return <CountStats />;
 }
