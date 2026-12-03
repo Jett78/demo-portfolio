@@ -88,7 +88,7 @@
 .loader::after {
   content: "";
   grid-area: 1/1;
-  --c: no-repeat radial-gradient(farthest-side, #25b09b 92%, #0000);
+  --c: no-repeat radial-gradient(farthest-side, var(--color-primarymain) 92%, #0000);
   background:
     var(--c) 50% 0,
     var(--c) 50% 100%,
@@ -138,7 +138,7 @@
   margin-top: 1.3em;
   margin-bottom: 0.4em;
   letter-spacing: -0.01em;
-  color: #111827;
+  color: var(--color-textforeground);
 }
 
 .prose h3 {
@@ -147,7 +147,7 @@
   margin-top: 1.1em;
   margin-bottom: 0.3em;
   letter-spacing: -0.01em;
-  color: #1f2937;
+  color: var(--color-textforeground);
 }
 
 .prose h4 {
@@ -200,7 +200,7 @@
 
 /* Custom text selection */
 ::selection {
-  background-color: rgba(59, 130, 246, 0.3);
+  background-color: color-mix(in srgb, var(--color-primarymain) 30%, transparent);
   color: inherit;
 }
 

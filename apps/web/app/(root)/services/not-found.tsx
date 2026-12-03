@@ -7,8 +7,8 @@ export default function ServiceNotFound() {
       {/* Hero */}
       <div className="relative bg-primarymain pt-24 pb-16 sm:pt-32 sm:pb-24">
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-blue-600/20 blur-3xl" />
-          <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-blue-300/10 blur-3xl" />
+          <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-primarymain/20 blur-3xl" />
+          <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-secondarymain/10 blur-3xl" />
         </div>
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
@@ -27,7 +27,7 @@ export default function ServiceNotFound() {
 
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 rounded-2xl bg-white px-6 py-4 text-sm font-semibold text-slate-900 transition-all hover:bg-slate-100 hover:shadow-lg"
+            className="inline-flex items-center gap-2 rounded-2xl bg-white px-6 py-4 text-sm font-semibold text-textforeground transition-all hover:bg-slate-100 hover:shadow-lg"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Services

@@ -28,7 +28,7 @@ export default function GlobalError({
         </div>
 
         <div className="space-y-4">
-          <h1 className="text-2xl font-black text-gray-900 tracking-tight">
+          <h1 className="text-2xl font-black text-textforeground tracking-tight">
             Oops! Something went wrong
           </h1>
           <p className="text-gray-500 font-medium leading-relaxed">
