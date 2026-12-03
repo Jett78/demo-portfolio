@@ -58,7 +58,7 @@ export function Hero({ countries, categories }: HeroProps) {
       <div className="absolute -left-20 bottom-0 h-64 w-64 rounded-full bg-primarymain/10/60 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 pt-36 pb-20 sm:px-6 sm:pt-40 lg:px-8 lg:pb-28">
-        <div className="grid items-center gap-16 lg:grid-cols-2">
+        <div className="grid items-center gap-16 lg:grid-cols-[1.05fr_0.95fr]">
           {/* Left content */}
           <motion.div variants={container} initial="hidden" animate="show">
             <motion.div variants={item}>
@@ -174,7 +174,7 @@ export function Hero({ countries, categories }: HeroProps) {
             transition={{ duration: 0.7, delay: 0.2 }}
             className="relative mx-auto hidden w-full max-w-md sm:block lg:max-w-none"
           >
-            <div className="relative mx-auto aspect-square w-[82%]">
+            <div className="relative mx-auto aspect-square w-[68%]">
               <div className="absolute inset-0 rotate-45 overflow-hidden rounded-[2.5rem] shadow-xs shadow-primarymain/20 ring-1 ring-gray-950/10">
                 <Image
                   src="https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1200&auto=format&fit=crop"
