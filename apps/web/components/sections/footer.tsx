@@ -1,6 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
+import { ShieldCheck } from "lucide-react";
 import { getCompanyProfile } from "@/actions/company-profile-action";
+import { getJobCountries } from "@/actions/job-country-action";
+import { LICENCE_TEXT } from "@/lib/site";
 
 const SOCIAL_LINKS = [
   {
@@ -25,22 +28,51 @@ const SOCIAL_LINKS = [
   },
 ];
 
+const QUICK_LINKS = [
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
+  { label: "Jobs", href: "/jobs" },
+  { label: "Services", href: "/services" },
+  { label: "Blog", href: "/blog" },
+  { label: "Contact", href: "/contact" },
+];
+
+const JOB_SEEKER_LINKS = [
+  { label: "Browse Jobs", href: "/jobs" },
+  { label: "General Application", href: "/apply" },
+  { label: "CV Tips & Guides", href: "/blog" },
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Terms of Service", href: "/terms" },
+];
+
+const EMPLOYER_LINKS = [
+  { label: "Our Services", href: "/services" },
+  { label: "Request Nepali Workforce", href: "/contact" },
+  { label: "About the Agency", href: "/about" },
+  { label: "Contact Us", href: "/contact" },
+];
+
 export async function Footer() {
-  const company = await getCompanyProfile();
+  const [company, countries] = await Promise.all([
+    getCompanyProfile(),
+    getJobCountries(),
+  ]);
 
   const socialLinks = SOCIAL_LINKS.filter(
     (s) => company?.[s.key] && company[s.key]!.trim() !== ""
   ).map((s) => ({ ...s, url: company![s.key]! }));
 
+  const topCountries = countries.slice(0, 5);
+
   return (
-    <footer className="relative bg-primarymain overflow-hidden">
+    <footer className="relative overflow-hidden bg-slate-950">
       {/* Subtle gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-black/10 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-600/10 via-transparent to-cyan-500/5 pointer-events-none" />
 
       <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="grid gap-12 lg:grid-cols-5 lg:gap-10">
           {/* Brand Column */}
-          <div className="space-y-6">
+          <div className="space-y-6 lg:col-span-2">
             <Link href="/" className="inline-flex items-center gap-3 group">
               {company?.footerLogoKey ? (
                 <Image
@@ -52,16 +84,20 @@ export async function Footer() {
                 />
               ) : (
                 <span className="text-2xl font-bold text-white group-hover:opacity-90 transition-opacity">
-                  {company?.companyName || "Your Brand"}
+                  {company?.companyName || "Manpower Agency"}
                 </span>
               )}
             </Link>
 
-            {company?.companyDescription && (
-              <p className="max-w-md text-sm leading-relaxed text-white/70">
-                {company.companyDescription}
-              </p>
-            )}
+            <p className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-white/85">
+              <ShieldCheck className="h-3.5 w-3.5 text-cyan-400" />
+              {LICENCE_TEXT}
+            </p>
+
+            <p className="max-w-md text-sm leading-relaxed text-white/70">
+              {company?.companyDescription ||
+                "A government-licensed foreign employment agency connecting skilled and hardworking Nepali talent with trusted employers around the world — ethically, transparently, and with full support until deployment and beyond."}
+            </p>
 
             {/* Contact Info */}
             <div className="space-y-3">
@@ -169,22 +205,17 @@ export async function Footer() {
           </div>
 
           {/* Links Grid */}
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-3">
             <div>
               <h3 className="text-sm font-semibold text-white uppercase tracking-wider">
                 Quick Links
               </h3>
               <ul className="mt-5 space-y-3">
-                {[
-                  { label: "Home", href: "/" },
-                  { label: "About Us", href: "/about" },
-                  { label: "Blog", href: "/blog" },
-                  { label: "Contact", href: "/contact" },
-                ].map((link) => (
+                {QUICK_LINKS.map((link) => (
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-sm text-white transition-all hover:pl-1"
+                      className="text-sm text-white/70 transition-all hover:pl-1 hover:text-white"
                     >
                       {link.label}
                     </Link>
@@ -195,49 +226,85 @@ export async function Footer() {
 
             <div>
               <h3 className="text-sm font-semibold text-white uppercase tracking-wider">
-                Legal
+                Job Seekers
               </h3>
               <ul className="mt-5 space-y-3">
-                <li>
-                  <Link
-                    href="/privacy"
-                    className="text-sm text-white transition-all hover:pl-1"
-                  >
-                    Privacy Policy
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/terms"
-                    className="text-sm text-white transition-all hover:pl-1"
-                  >
-                    Terms of Service
-                  </Link>
-                </li>
+                {JOB_SEEKER_LINKS.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      className="text-sm text-white/70 transition-all hover:pl-1 hover:text-white"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
 
             <div>
               <h3 className="text-sm font-semibold text-white uppercase tracking-wider">
-                Support
+                Employers
               </h3>
               <ul className="mt-5 space-y-3">
-                <li>
-                  <Link
-                    href="/contact"
-                    className="text-sm text-white transition-all hover:pl-1"
-                  >
-                    Help Center
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/contact"
-                    className="text-sm text-white transition-all hover:pl-1"
-                  >
-                    Get in Touch
-                  </Link>
-                </li>
+                {EMPLOYER_LINKS.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      className="text-sm text-white/70 transition-all hover:pl-1 hover:text-white"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-sm font-semibold text-white uppercase tracking-wider">
+                Countries
+              </h3>
+              <ul className="mt-5 space-y-3">
+                {topCountries.length > 0 ? (
+                  <>
+                    {topCountries.map((country) => (
+                      <li key={country.id}>
+                        <Link
+                          href={`/jobs?countryId=${country.id}`}
+                          className="text-sm text-white/70 transition-all hover:pl-1 hover:text-white"
+                        >
+                          {country.flagEmoji ? `${country.flagEmoji} ` : ""}
+                          {country.name}
+                        </Link>
+                      </li>
+                    ))}
+                    <li>
+                      <Link
+                        href="/jobs"
+                        className="text-sm font-semibold text-cyan-400 transition-all hover:pl-1 hover:text-cyan-300"
+                      >
+                        View All Countries
+                      </Link>
+                    </li>
+                  </>
+                ) : (
+                  [
+                    "Qatar",
+                    "UAE",
+                    "Saudi Arabia",
+                    "Malaysia",
+                    "Romania",
+                  ].map((name) => (
+                    <li key={name}>
+                      <Link
+                        href="/jobs"
+                        className="text-sm text-white/70 transition-all hover:pl-1 hover:text-white"
+                      >
+                        {name}
+                      </Link>
+                    </li>
+                  ))
+                )}
               </ul>
             </div>
           </div>
@@ -248,7 +315,7 @@ export async function Footer() {
           <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
             <p className="text-sm text-white/60">
               &copy; {new Date().getFullYear()}{" "}
-              {company?.companyName || "Your Brand"}. All rights reserved.
+              {company?.companyName || "Manpower Agency"}. All rights reserved.
             </p>
             <p className="text-sm text-white/60">
               Designed & Developed by{" "}

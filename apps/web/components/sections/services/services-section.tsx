@@ -12,14 +12,15 @@ export default async function ServicesSection() {
     <section className="py-24 sm:py-32 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
-          <span className="inline-flex items-center gap-2 rounded-full bg-indigo-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-indigo-600 ring-1 ring-inset ring-indigo-500/20">
+          <span className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-700 ring-1 ring-inset ring-blue-600/20">
             Our Services
           </span>
           <h2 className="mt-8 text-4xl font-extrabold text-gray-900 sm:text-5xl">
             What we <span className="text-primarymain">offer.</span>
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-gray-600 max-w-2xl mx-auto">
-            Professional solutions tailored to your business needs.
+            Complete foreign-employment solutions — for workers going abroad
+            and employers hiring from Nepal.
           </p>
         </div>
 
@@ -65,7 +66,7 @@ export default async function ServicesSection() {
                   <ul className="mt-6 space-y-2.5">
                     {service.features.map((feature, i) => (
                       <li key={i} className="flex items-start gap-2.5 text-sm text-slate-600">
-                        <Check className="size-4 mt-0.5 text-green-500 shrink-0" />
+                        <Check className="size-4 mt-0.5 text-primarymain shrink-0" />
                         {feature}
                       </li>
                     ))}

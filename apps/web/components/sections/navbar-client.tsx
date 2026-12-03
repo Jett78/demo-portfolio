@@ -4,9 +4,10 @@ import * as React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { ArrowRight, Mail, Menu, Phone, ShieldCheck, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { CompanyProfile } from "@/types/company-profile";
+import { LICENCE_TEXT } from "@/lib/site";
 
 function WhatsAppIcon({ className }: { className?: string }) {
   return (
@@ -27,11 +28,34 @@ interface NavbarClientProps {
   navItems: NavItem[];
 }
 
+const FALLBACK_NAV: NavItem[] = [
+  { key: "home", label: "Home", path: "/" },
+  { key: "about", label: "About", path: "/about" },
+  { key: "jobs", label: "Jobs", path: "/jobs" },
+  { key: "services", label: "Services", path: "/services" },
+  { key: "blog", label: "Blog", path: "/blog" },
+  { key: "contact", label: "Contact", path: "/contact" },
+];
+
 export function NavbarClient({ company, navItems }: NavbarClientProps) {
   const pathname = usePathname();
   const [showNavbar, setShowNavbar] = React.useState(true);
   const [lastScrollY, setLastScrollY] = React.useState(0);
   const [isOpen, setIsOpen] = React.useState(false);
+
+  // Keep the DB-driven menu, but always make sure Jobs is reachable.
+  const items = React.useMemo(() => {
+    const base = navItems.length > 0 ? [...navItems] : [...FALLBACK_NAV];
+    if (!base.some((item) => item.path === "/jobs")) {
+      const aboutIndex = base.findIndex((item) => item.path === "/about");
+      base.splice(aboutIndex >= 0 ? aboutIndex + 1 : base.length, 0, {
+        key: "jobs",
+        label: "Jobs",
+        path: "/jobs",
+      });
+    }
+    return base;
+  }, [navItems]);
 
   React.useEffect(() => {
     const handleScroll = () => {
@@ -64,6 +88,9 @@ export function NavbarClient({ company, navItems }: NavbarClientProps) {
     };
   }, [isOpen]);
 
+  const isItemActive = (path: string) =>
+    path === "/" ? pathname === "/" : pathname.startsWith(path);
+
   return (
     <>
       <div
@@ -72,10 +99,40 @@ export function NavbarClient({ company, navItems }: NavbarClientProps) {
           showNavbar ? "translate-y-0" : "-translate-y-full",
         )}
       >
-        <header className="border-b border-gray-200 bg-white">
+        {/* Top strip */}
+        <div className="hidden bg-slate-950 text-white sm:block">
+          <div className="mx-auto flex h-9 max-w-7xl items-center justify-between px-4 text-xs sm:px-6 lg:px-8">
+            <span className="inline-flex items-center gap-1.5 font-medium text-white/85">
+              <ShieldCheck className="h-3.5 w-3.5 text-cyan-400" />
+              {LICENCE_TEXT}
+            </span>
+            <div className="flex items-center gap-5">
+              {company?.phoneNumber && (
+                <a
+                  href={`tel:${company.phoneNumber}`}
+                  className="inline-flex items-center gap-1.5 text-white/85 transition-colors hover:text-white"
+                >
+                  <Phone className="h-3.5 w-3.5 text-cyan-400" />
+                  {company.phoneNumber}
+                </a>
+              )}
+              {company?.email && (
+                <a
+                  href={`mailto:${company.email}`}
+                  className="hidden items-center gap-1.5 text-white/85 transition-colors hover:text-white md:inline-flex"
+                >
+                  <Mail className="h-3.5 w-3.5 text-cyan-400" />
+                  {company.email}
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <header className="border-b border-gray-200 bg-white/95 backdrop-blur">
           <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:h-20 sm:px-6 lg:px-8">
             {/* Logo */}
-            <Link href="/" className="flex items-center">
+            <Link href="/" className="flex items-center gap-2.5">
               {company?.logoKey ? (
                 <Image
                   src={company.logoKey}
@@ -85,58 +142,80 @@ export function NavbarClient({ company, navItems }: NavbarClientProps) {
                   className="object-contain"
                 />
               ) : (
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-linear-to-br from-secondarymain to-emerald-600 text-sm font-bold text-white shadow-lg shadow-emerald-500/20">
-                  Logo
-                </div>
+                <>
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-linear-to-br from-blue-600 to-cyan-500 text-sm font-bold text-white shadow-lg shadow-blue-500/20">
+                    {company?.companyName?.charAt(0) || "M"}
+                  </div>
+                  <span className="hidden text-base font-extrabold tracking-tight text-gray-900 lg:block">
+                    {company?.companyName || "Manpower Agency"}
+                  </span>
+                </>
               )}
             </Link>
 
             {/* Mobile logo text */}
             <span className="text-sm font-extrabold tracking-tight text-gray-900 sm:hidden">
-              {company?.companyName || "Nextjs"}
+              {company?.companyName || "Manpower"}
             </span>
 
             {/* Right section */}
-            <div className="flex items-center gap-2 sm:gap-4">
+            <div className="flex items-center gap-2 sm:gap-3">
               {/* Desktop nav */}
-              <nav className="hidden items-center gap-2 md:flex">
-                {navItems.map((item) => {
-                  const isActive = pathname === item.path;
+              <nav className="hidden items-center gap-1 lg:flex">
+                {items.map((item) => {
+                  const isActive = isItemActive(item.path);
                   return (
                     <Link
                       key={item.path}
                       href={item.path}
                       className={cn(
-                        "relative rounded-lg px-4 py-2 text-xs font-semibold transition-all duration-200",
+                        "relative rounded-lg px-3.5 py-2 text-[13px] font-semibold transition-all duration-200",
                         isActive
-                          ? "text-secondarymain"
+                          ? "text-primarymain"
                           : "text-gray-500 hover:bg-gray-50 hover:text-gray-900",
                       )}
                     >
                       {item.label}
                       {isActive && (
-                        <span className="absolute bottom-0 left-1/2 h-0.5 w-6 -translate-x-1/2 rounded-full bg-secondarymain" />
+                        <span className="absolute bottom-0 left-1/2 h-0.5 w-6 -translate-x-1/2 rounded-full bg-primarymain" />
                       )}
                     </Link>
                   );
                 })}
               </nav>
 
+              {/* Jobs button */}
+              <Link
+                href="/jobs"
+                className="hidden items-center rounded-full bg-slate-950 px-5 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:bg-slate-800 md:inline-flex"
+              >
+                Jobs
+              </Link>
+
+              {/* Gradient CTA */}
+              <Link
+                href="/contact"
+                className="hidden items-center gap-1.5 rounded-full bg-linear-to-r from-blue-600 to-cyan-500 px-5 py-2.5 text-xs font-semibold text-white shadow-lg shadow-blue-500/25 transition-all duration-300 hover:shadow-xl hover:shadow-blue-500/30 hover:scale-[1.03] md:inline-flex"
+              >
+                Get in Touch
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+
               {/* WhatsApp button */}
               {company?.whatsappNumber && (
                 <Link
                   href={`https://wa.me/${company.whatsappNumber}`}
                   target="_blank"
-                  className="hidden items-center gap-2 rounded-full bg-emerald-500 px-4 py-2.5 text-xs font-semibold text-white  transition-all duration-300 hover:bg-emerald-600 hover:shadow-sm  hover:shadow-emerald-500/30 hover:scale-105 sm:inline-flex"
+                  className="hidden items-center gap-2 rounded-full bg-emerald-500 px-4 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:bg-emerald-600 hover:shadow-sm hover:shadow-emerald-500/30 hover:scale-105 xl:inline-flex"
                 >
-                  <WhatsAppIcon className="h-6 w-6" />
-                  <span className="lg:inline">WhatsApp Us</span>
+                  <WhatsAppIcon className="h-5 w-5" />
+                  <span>WhatsApp Us</span>
                 </Link>
               )}
 
               {/* Hamburger */}
               <button
-                className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-gray-600 transition-colors duration-200 hover:bg-gray-100 hover:text-gray-900 md:hidden"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-gray-600 transition-colors duration-200 hover:bg-gray-100 hover:text-gray-900 lg:hidden"
                 onClick={() => setIsOpen(!isOpen)}
                 aria-label={isOpen ? "Close menu" : "Open menu"}
               >
@@ -154,7 +233,7 @@ export function NavbarClient({ company, navItems }: NavbarClientProps) {
       {/* Mobile overlay */}
       <div
         className={cn(
-          "fixed inset-0 z-40 bg-black/30 backdrop-blur-sm transition-opacity duration-300 md:hidden",
+          "fixed inset-0 z-40 bg-black/30 backdrop-blur-sm transition-opacity duration-300 lg:hidden",
           isOpen ? "opacity-100" : "pointer-events-none opacity-0",
         )}
         onClick={() => setIsOpen(false)}
@@ -163,7 +242,7 @@ export function NavbarClient({ company, navItems }: NavbarClientProps) {
       {/* Mobile menu */}
       <div
         className={cn(
-          "fixed top-0 right-0 z-50 h-full w-[80%] max-w-sm bg-white shadow-2xl transition-transform duration-300 ease-out md:hidden",
+          "fixed top-0 right-0 z-50 h-full w-[80%] max-w-sm bg-white shadow-2xl transition-transform duration-300 ease-out lg:hidden",
           isOpen ? "translate-x-0" : "translate-x-full",
         )}
       >
@@ -179,11 +258,16 @@ export function NavbarClient({ company, navItems }: NavbarClientProps) {
             </button>
           </div>
 
+          <p className="flex items-center gap-1.5 px-5 pt-4 text-xs font-medium text-gray-500">
+            <ShieldCheck className="h-3.5 w-3.5 text-primarymain" />
+            {LICENCE_TEXT}
+          </p>
+
           {/* Nav links */}
           <nav className="flex-1 overflow-y-auto px-3 py-4">
             <div className="space-y-1">
-              {navItems.map((item) => {
-                const isActive = pathname === item.path;
+              {items.map((item) => {
+                const isActive = isItemActive(item.path);
                 return (
                   <Link
                     key={item.path}
@@ -191,7 +275,7 @@ export function NavbarClient({ company, navItems }: NavbarClientProps) {
                     className={cn(
                       "flex items-center rounded-xl px-4 py-3 text-base font-medium transition-all duration-200",
                       isActive
-                        ? "bg-secondarymain/10 text-secondarymain"
+                        ? "bg-blue-50 text-primarymain"
                         : "text-gray-600 hover:bg-gray-50 hover:text-gray-900",
                     )}
                   >
@@ -202,9 +286,16 @@ export function NavbarClient({ company, navItems }: NavbarClientProps) {
             </div>
           </nav>
 
-          {/* WhatsApp CTA */}
-          {company?.whatsappNumber && (
-            <div className="border-t border-gray-100 p-4">
+          {/* CTAs */}
+          <div className="space-y-3 border-t border-gray-100 p-4">
+            <Link
+              href="/contact"
+              className="flex items-center justify-center gap-2 rounded-full bg-linear-to-r from-blue-600 to-cyan-500 px-4 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-500/25 transition-all duration-300 hover:shadow-xl"
+            >
+              Get in Touch
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            {company?.whatsappNumber && (
               <Link
                 href={`https://wa.me/${company.whatsappNumber}`}
                 target="_blank"
@@ -213,8 +304,8 @@ export function NavbarClient({ company, navItems }: NavbarClientProps) {
                 <WhatsAppIcon className="h-5 w-5" />
                 Chat on WhatsApp
               </Link>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </div>
     </>

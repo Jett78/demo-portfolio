@@ -1,22 +1,44 @@
 import { Hero } from "@/components/sections/hero";
-import { Features } from "@/components/sections/features";
+import StatsBand from "@/components/sections/stats-band";
+import FeaturedJobs from "@/components/sections/featured-jobs";
+import HowWeHelp from "@/components/sections/how-we-help";
+import Benefits from "@/components/sections/benefits";
+import ServicesSection from "@/components/sections/services/services-section";
+import ProcessSection from "@/components/sections/process-section";
+import CountriesSection from "@/components/sections/countries-section";
+import WhyHire from "@/components/sections/why-hire";
+import Partners from "@/components/sections/partners";
+import Certificates from "@/components/sections/certificates";
 import { Testimonials } from "@/components/sections/testimonials";
-import { FaqSection } from "@/components/sections/faq-section";
-import StorySection from "@/components/sections/about/story-section";
 import BlogSection from "@/components/sections/blog-section";
+import CtaBand from "@/components/sections/cta-band";
 import { getBlogs } from "@/actions/blog-action";
+import { getJobCountries } from "@/actions/job-country-action";
+import { getJobCategories } from "@/actions/job-category-action";
 
 export default async function Home() {
-  const posts = await getBlogs({ take: 3, isActive: true });
+  const [posts, countries, categories] = await Promise.all([
+    getBlogs({ take: 3, isActive: true }),
+    getJobCountries(),
+    getJobCategories(),
+  ]);
 
   return (
     <>
-      <Hero />
-      <StorySection />
-      <Features />
-      <BlogSection posts={posts} />
+      <Hero countries={countries} categories={categories} />
+      <StatsBand />
+      <FeaturedJobs />
+      <HowWeHelp />
+      <Benefits />
+      <ServicesSection />
+      <ProcessSection />
+      <CountriesSection />
+      <WhyHire />
+      <Partners />
+      <Certificates />
       <Testimonials />
-      <FaqSection />
+      <BlogSection posts={posts} />
+      <CtaBand />
     </>
   );
 }
