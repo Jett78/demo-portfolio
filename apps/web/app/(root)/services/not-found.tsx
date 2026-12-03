@@ -27,7 +27,7 @@ export default function ServiceNotFound() {
 
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 rounded-2xl bg-white px-6 py-4 text-sm font-semibold text-textforeground transition-all hover:bg-slate-100 hover:shadow-lg"
+            className="inline-flex items-center gap-2 rounded-2xl bg-white px-6 py-4 text-sm font-semibold text-textforeground transition-all hover:bg-slate-100 hover:shadow-xs"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Services

@@ -13,7 +13,7 @@ export default function JobCard({ job }: { job: Job }) {
   const salary = formatSalary(job);
 
   return (
-    <div className="group flex h-full flex-col rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-950/5 transition-all duration-300 hover:shadow-xl hover:ring-primarymain/20">
+    <div className="group flex h-full flex-col rounded-2xl bg-white p-6 shadow-xs ring-1 ring-gray-950/5 transition-all duration-300 hover:shadow-xs hover:ring-primarymain/20">
       <div className="flex items-start justify-between gap-3">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-primarymain/5 px-3 py-1 text-xs font-semibold text-primarymain ring-1 ring-inset ring-primarymain/20">
           <MapPin className="h-3.5 w-3.5" />

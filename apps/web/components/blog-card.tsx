@@ -25,7 +25,7 @@ function FeaturedCard({ blog }: { blog: Blog }) {
 
   return (
     <Link href={`/blog/${blog.slug}`} className="group block">
-      <div className="grid gap-8 lg:grid-cols-2 lg:items-center rounded-3xl bg-white ring-1 ring-gray-900/5 shadow-sm overflow-hidden transition-all hover:shadow-xl hover:shadow-gray-200/50">
+      <div className="grid gap-8 lg:grid-cols-2 lg:items-center rounded-3xl bg-white ring-1 ring-gray-900/5 shadow-xs overflow-hidden transition-all hover:shadow-xs hover:shadow-gray-200/50">
         <div className="relative overflow-hidden">
           <Image
             src={imageUrl}
@@ -73,7 +73,7 @@ function DefaultCard({ blog }: { blog: Blog }) {
 
   return (
     <Link href={`/blog/${blog.slug}`} className="group block">
-      <div className="relative flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-gray-900/5 shadow-sm transition-all hover:shadow-lg hover:shadow-gray-200/50 hover:-translate-y-0.5">
+      <div className="relative flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-gray-900/5 shadow-xs transition-all hover:shadow-xs hover:shadow-gray-200/50 hover:-translate-y-0.5">
         <div className="relative overflow-hidden">
           <Image
             src={imageUrl}

@@ -141,7 +141,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             <div className="lg:col-span-2 space-y-12">
               {/* Service Image */}
               {service.imageKey && (
-                <div className="rounded-3xl overflow-hidden shadow-sm ring-1 ring-slate-900/5">
+                <div className="rounded-3xl overflow-hidden shadow-xs ring-1 ring-slate-900/5">
                   <Image
                     src={service.imageKey}
                     alt={service.name}
@@ -154,7 +154,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
               {/* Gallery */}
               {service.gallery && service.gallery.length > 0 && (
-                <div className="rounded-3xl bg-white p-6 sm:p-8 shadow-sm ring-1 ring-slate-900/5">
+                <div className="rounded-3xl bg-white p-6 sm:p-8 shadow-xs ring-1 ring-slate-900/5">
                   <h2 className="text-xl font-bold text-textforeground mb-2">
                     Gallery
                   </h2>
@@ -179,7 +179,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
               {/* Description */}
               {service.description && (
-                <div className="rounded-3xl bg-white p-8 sm:p-10 shadow-sm ring-1 ring-slate-900/5">
+                <div className="rounded-3xl bg-white p-8 sm:p-10 shadow-xs ring-1 ring-slate-900/5">
                   <h2 className="text-xl font-bold text-textforeground mb-2">
                     About this service
                   </h2>
@@ -194,7 +194,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
               {/* Features */}
               {service.features && service.features.length > 0 && (
-                <div className="rounded-3xl bg-white p-8 sm:p-10 shadow-sm ring-1 ring-slate-900/5">
+                <div className="rounded-3xl bg-white p-8 sm:p-10 shadow-xs ring-1 ring-slate-900/5">
                   <h2 className="text-xl font-bold text-textforeground mb-2">
                     What&apos;s included
                   </h2>
@@ -222,7 +222,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             <div className="lg:col-span-1">
               <div className="sticky top-32 space-y-6">
                 {/* CTA Card */}
-                <div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-900/5">
+                <div className="rounded-3xl bg-white p-6 shadow-xs ring-1 ring-slate-900/5">
                   <h3 className="text-lg font-bold text-textforeground mb-2">
                     Ready to get started?
                   </h3>
@@ -232,7 +232,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                   </p>
                   <Link
                     href="/contact"
-                    className="flex w-full items-center justify-center gap-2 rounded-2xl bg-primarymain px-6 py-4 text-sm font-semibold text-white transition-all hover:bg-primarymain hover:shadow-lg hover:shadow-primarymain/25"
+                    className="flex w-full items-center justify-center gap-2 rounded-2xl bg-primarymain px-6 py-4 text-sm font-semibold text-white transition-all hover:bg-primarymain hover:shadow-xs hover:shadow-primarymain/25"
                   >
                     <MessageSquare className="h-4 w-4" />
                     Get in Touch
@@ -241,7 +241,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
                 {/* Quick Stats */}
                 {(service.price || service.offerPrice) && (
-                  <div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-900/5">
+                  <div className="rounded-3xl bg-white p-6 shadow-xs ring-1 ring-slate-900/5">
                     <h3 className="text-sm font-semibold text-textforeground mb-4 uppercase tracking-wider">
                       Pricing Details
                     </h3>
@@ -287,7 +287,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                   <Link
                     key={related.id}
                     href={`/services/${related.slug}`}
-                    className="group relative overflow-hidden rounded-3xl border border-slate-200/60 bg-white transition-all duration-500 hover:border-slate-300 hover:shadow-2xl hover:shadow-slate-200/50"
+                    className="group relative overflow-hidden rounded-3xl border border-slate-200/60 bg-white transition-all duration-500 hover:border-slate-300 hover:shadow-xs hover:shadow-slate-200/50"
                   >
                     {related.imageKey && (
                       <div className="relative h-48 overflow-hidden">

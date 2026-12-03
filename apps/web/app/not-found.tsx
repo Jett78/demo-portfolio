@@ -16,7 +16,6 @@ const PageNotFound = () => {
               alt="404 Page Not Found"
               width={280}
               height={280}
-              className="drop-shadow-xl"
               priority
             />
           </div>

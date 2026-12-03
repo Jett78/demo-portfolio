@@ -107,7 +107,7 @@ export default function ApplicantForm({ job, jobs }: ApplicantFormProps) {
   if (submitted) {
     return (
       <div className="rounded-2xl border border-blue-100 bg-blue-50/60 p-10 text-center">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-linear-to-br from-blue-600 to-cyan-500 shadow-lg shadow-blue-500/25">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-linear-to-br from-blue-600 to-cyan-500 shadow-xs shadow-blue-500/25">
           <CheckCircle2 className="h-8 w-8 text-white" />
         </div>
         <h3 className="mt-6 text-2xl font-bold text-gray-900">
@@ -122,7 +122,7 @@ export default function ApplicantForm({ job, jobs }: ApplicantFormProps) {
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link
             href="/jobs"
-            className="rounded-full bg-linear-to-r from-blue-600 to-cyan-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/25 transition-all hover:shadow-xl"
+            className="rounded-full bg-linear-to-r from-blue-600 to-cyan-500 px-6 py-3 text-sm font-semibold text-white shadow-xs shadow-blue-500/25 transition-all hover:shadow-xs"
           >
             Browse More Jobs
           </Link>
@@ -394,7 +394,7 @@ export default function ApplicantForm({ job, jobs }: ApplicantFormProps) {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full rounded-full bg-linear-to-r from-blue-600 to-cyan-500 px-8 py-4 text-sm font-semibold text-white shadow-lg shadow-blue-500/25 transition-all duration-300 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:px-12"
+        className="w-full rounded-full bg-linear-to-r from-blue-600 to-cyan-500 px-8 py-4 text-sm font-semibold text-white shadow-xs shadow-blue-500/25 transition-all duration-300 hover:shadow-xs disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:px-12"
       >
         {isSubmitting ? "Submitting…" : "Submit Application"}
       </button>
