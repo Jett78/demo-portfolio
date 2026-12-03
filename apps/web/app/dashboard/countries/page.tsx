@@ -12,6 +12,7 @@ import { DeleteButton } from "@/components/dashboard/delete-button";
 import { EditButton } from "@/components/dashboard/edit-button";
 import { revalidateJobCountries } from "@/actions/revalidate-action";
 import { useDebounce } from "@/hooks/useDebounce";
+import Image from "next/image";
 import type { JobCountry } from "@/types/job-country";
 
 const PAGE_SIZE = 10;
@@ -54,7 +55,15 @@ export default function CountriesPage() {
       label: "Country",
       render: (row) => (
         <div className="flex items-center gap-3">
-          {row.flagEmoji ? (
+          {row.imageKey ? (
+            <Image
+              src={row.imageKey}
+              alt={row.name}
+              width={40}
+              height={40}
+              className="h-10 w-10 rounded-lg object-cover"
+            />
+          ) : row.flagEmoji ? (
             <div className="h-10 w-10 rounded-lg bg-slate-100 flex items-center justify-center text-lg">
               {row.flagEmoji}
             </div>

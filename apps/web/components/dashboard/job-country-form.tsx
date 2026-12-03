@@ -1,7 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import PrimaryButton from "@/components/ui/primary-button";
+import FileUpload from "@/components/ui/file-upload";
 import FormField from "@/components/forms/form-field";
 import { useCrud } from "@/hooks/useCRUD";
 import { useForm } from "@/hooks/useForm";
@@ -29,10 +31,18 @@ export function JobCountryForm({ jobCountry }: JobCountryFormProps) {
     name: jobCountry?.name || "",
     code: jobCountry?.code || "",
     flagEmoji: jobCountry?.flagEmoji || "",
+    imageKey: jobCountry?.imageKey || "",
     region: jobCountry?.region || "OTHER",
     sortOrder: jobCountry?.sortOrder?.toString() || "",
     isActive: jobCountry?.isActive ?? true,
   });
+
+  const [uploadKey, setUploadKey] = useState(0);
+
+  const handleRemoveImage = () => {
+    setField("imageKey", "");
+    setUploadKey((key) => key + 1);
+  };
 
   const isPending = isEditing ? put.isPending : create.isPending;
 
@@ -52,6 +62,7 @@ export function JobCountryForm({ jobCountry }: JobCountryFormProps) {
       name: values.name,
       code: values.code || undefined,
       flagEmoji: values.flagEmoji || undefined,
+      imageKey: values.imageKey,
       region: values.region,
       isActive: values.isActive,
     };
@@ -120,6 +131,30 @@ export function JobCountryForm({ jobCountry }: JobCountryFormProps) {
             </select>
           </div>
         </div>
+      </div>
+
+      <div className="bg-white rounded-md border border-slate-200 shadow-xs p-6 space-y-6">
+        <div>
+          <h3 className="text-sm font-bold text-slate-900">Country Image</h3>
+          <p className="text-xs text-slate-500 mt-1">
+            Upload a country image. Shown on the public site; the flag emoji is
+            used when no image is set.
+          </p>
+        </div>
+
+        <FileUpload
+          key={uploadKey}
+          defaultImage={values.imageKey}
+          onSuccess={(url) => setField("imageKey", url)}
+          returnType="url"
+          folder="countries"
+        />
+
+        {values.imageKey && (
+          <Button type="button" variant="outline" onClick={handleRemoveImage}>
+            Remove image
+          </Button>
+        )}
       </div>
 
       {isEditing && (

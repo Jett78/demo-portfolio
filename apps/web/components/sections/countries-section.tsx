@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { getJobCountries } from "@/actions/job-country-action";
 import { getJobCountsByCountry } from "@/actions/job-action";
@@ -59,9 +60,19 @@ export default async function CountriesSection() {
                       href={`/jobs?countryId=${country.id}`}
                       className="group inline-flex items-center gap-2.5 rounded-full bg-white py-2.5 pl-4 pr-5 shadow-sm ring-1 ring-gray-950/5 transition-all duration-300 hover:shadow-lg hover:ring-primarymain/25"
                     >
-                      <span className="text-xl leading-none">
-                        {country.flagEmoji || "🌐"}
-                      </span>
+                      {country.imageKey ? (
+                        <Image
+                          src={country.imageKey}
+                          alt={country.name}
+                          width={28}
+                          height={28}
+                          className="h-7 w-7 rounded-full object-cover"
+                        />
+                      ) : (
+                        <span className="text-xl leading-none">
+                          {country.flagEmoji || "🌐"}
+                        </span>
+                      )}
                       <span className="text-sm font-semibold text-gray-800 group-hover:text-primarymain">
                         {country.name}
                       </span>
