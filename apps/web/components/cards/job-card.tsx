@@ -52,7 +52,7 @@ export default function JobCard({ job }: { job: Job }) {
       </p>
 
       {salary && (
-        <p className="mt-4 text-2xl font-extrabold text-primarymain">
+        <p className="mt-4 text-xl font-extrabold text-gray-800">
           {salary}
         </p>
       )}
