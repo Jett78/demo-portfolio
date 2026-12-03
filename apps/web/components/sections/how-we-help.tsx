@@ -59,7 +59,7 @@ export default function HowWeHelp() {
               />
             </div>
             {/* Experience badge */}
-            <div className="absolute left-1/2 top-1/2 flex h-32 w-32 -translate-x-1/2 -translate-y-1/3 flex-col items-center justify-center rounded-3xl bg-linear-to-br from-blue-600 to-cyan-500 text-center shadow-2xl shadow-blue-500/30">
+            <div className="absolute left-1/2 top-1/2 flex h-32 w-32 -translate-x-1/2 -translate-y-1/3 flex-col items-center justify-center rounded-3xl bg-linear-to-br from-primarymain to-secondarymain text-center shadow-2xl shadow-primarymain/30">
               <span className="text-3xl font-extrabold text-white">15+</span>
               <span className="px-2 text-[11px] font-medium uppercase tracking-wide text-white/85">
                 Years Experience Working
@@ -77,7 +77,7 @@ export default function HowWeHelp() {
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-primarymain">
               How We Help
             </span>
-            <h2 className="mt-4 text-3xl font-extrabold leading-tight text-gray-900 sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-extrabold leading-tight text-textforeground sm:text-4xl">
               Your one-stop solution for foreign employment
             </h2>
             <p className="mt-5 text-base leading-relaxed text-gray-600">
@@ -102,7 +102,7 @@ export default function HowWeHelp() {
             <div className="mt-9 flex flex-wrap items-center gap-6">
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-blue-600 to-cyan-500 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-500/25 transition-all duration-300 hover:shadow-xl hover:scale-[1.03]"
+                className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-primarymain to-secondarymain px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-primarymain/25 transition-all duration-300 hover:shadow-xl hover:scale-[1.03]"
               >
                 Explore Our Solutions
                 <ArrowRight className="h-4 w-4" />
@@ -121,7 +121,7 @@ export default function HowWeHelp() {
                   ))}
                 </div>
                 <p className="text-sm font-medium text-gray-600">
-                  Join our <span className="font-bold text-gray-900">36,000+</span>
+                  Join our <span className="font-bold text-textforeground">36,000+</span>
                   <br className="hidden sm:block" /> deployed workers
                 </p>
               </div>

@@ -20,7 +20,7 @@ interface JobFiltersProps {
 const JOB_TYPES = ["Full-time", "Contract", "Part-time"];
 
 const inputClasses =
-  "w-full rounded-xl border border-gray-200 bg-gray-50/50 px-4 py-3 text-sm text-gray-800 outline-none transition-all duration-200 placeholder:text-gray-400 focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-600/20";
+  "w-full rounded-xl border border-gray-200 bg-gray-50/50 px-4 py-3 text-sm text-gray-800 outline-none transition-all duration-200 placeholder:text-gray-400 focus:border-primarymain focus:bg-white focus:ring-2 focus:ring-primarymain/20";
 
 export default function JobFilters({
   countries,
@@ -51,7 +51,7 @@ export default function JobFilters({
       onSubmit={handleSubmit}
       className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-gray-950/5"
     >
-      <div className="flex items-center gap-2 text-sm font-semibold text-gray-900">
+      <div className="flex items-center gap-2 text-sm font-semibold text-textforeground">
         <SlidersHorizontal className="h-4 w-4 text-primarymain" />
         Find a job
       </div>
@@ -113,7 +113,7 @@ export default function JobFilters({
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <button
           type="submit"
-          className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-blue-600 to-cyan-500 px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-500/25 transition-all duration-300 hover:shadow-xl hover:scale-[1.02]"
+          className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-primarymain to-secondarymain px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-primarymain/25 transition-all duration-300 hover:shadow-xl hover:scale-[1.02]"
         >
           <Search className="h-4 w-4" />
           Search Jobs
@@ -122,7 +122,7 @@ export default function JobFilters({
           <button
             type="button"
             onClick={() => router.push("/jobs")}
-            className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 px-5 py-2.5 text-sm font-medium text-gray-600 transition-colors hover:border-gray-300 hover:text-gray-900"
+            className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 px-5 py-2.5 text-sm font-medium text-gray-600 transition-colors hover:border-gray-300 hover:text-textforeground"
           >
             <X className="h-4 w-4" />
             Clear filters

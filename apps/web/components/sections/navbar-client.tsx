@@ -103,7 +103,7 @@ export function NavbarClient({ company, navItems }: NavbarClientProps) {
         <div className="hidden bg-slate-950 text-white sm:block">
           <div className="mx-auto flex h-9 max-w-7xl items-center justify-between px-4 text-xs sm:px-6 lg:px-8">
             <span className="inline-flex items-center gap-1.5 font-medium text-white/85">
-              <ShieldCheck className="h-3.5 w-3.5 text-cyan-400" />
+              <ShieldCheck className="h-3.5 w-3.5 text-secondarymain" />
               {LICENCE_TEXT}
             </span>
             <div className="flex items-center gap-5">
@@ -112,7 +112,7 @@ export function NavbarClient({ company, navItems }: NavbarClientProps) {
                   href={`tel:${company.phoneNumber}`}
                   className="inline-flex items-center gap-1.5 text-white/85 transition-colors hover:text-white"
                 >
-                  <Phone className="h-3.5 w-3.5 text-cyan-400" />
+                  <Phone className="h-3.5 w-3.5 text-secondarymain" />
                   {company.phoneNumber}
                 </a>
               )}
@@ -121,7 +121,7 @@ export function NavbarClient({ company, navItems }: NavbarClientProps) {
                   href={`mailto:${company.email}`}
                   className="hidden items-center gap-1.5 text-white/85 transition-colors hover:text-white md:inline-flex"
                 >
-                  <Mail className="h-3.5 w-3.5 text-cyan-400" />
+                  <Mail className="h-3.5 w-3.5 text-secondarymain" />
                   {company.email}
                 </a>
               )}
@@ -143,10 +143,10 @@ export function NavbarClient({ company, navItems }: NavbarClientProps) {
                 />
               ) : (
                 <>
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-linear-to-br from-blue-600 to-cyan-500 text-sm font-bold text-white shadow-lg shadow-blue-500/20">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-linear-to-br from-primarymain to-secondarymain text-sm font-bold text-white shadow-lg shadow-primarymain/20">
                     {company?.companyName?.charAt(0) || "M"}
                   </div>
-                  <span className="hidden text-base font-extrabold tracking-tight text-gray-900 lg:block">
+                  <span className="hidden text-base font-extrabold tracking-tight text-textforeground lg:block">
                     {company?.companyName || "Manpower Agency"}
                   </span>
                 </>
@@ -154,7 +154,7 @@ export function NavbarClient({ company, navItems }: NavbarClientProps) {
             </Link>
 
             {/* Mobile logo text */}
-            <span className="text-sm font-extrabold tracking-tight text-gray-900 sm:hidden">
+            <span className="text-sm font-extrabold tracking-tight text-textforeground sm:hidden">
               {company?.companyName || "Manpower"}
             </span>
 
@@ -172,7 +172,7 @@ export function NavbarClient({ company, navItems }: NavbarClientProps) {
                         "relative rounded-lg px-3.5 py-2 text-[13px] font-semibold transition-all duration-200",
                         isActive
                           ? "text-primarymain"
-                          : "text-gray-500 hover:bg-gray-50 hover:text-gray-900",
+                          : "text-gray-500 hover:bg-gray-50 hover:text-textforeground",
                       )}
                     >
                       {item.label}
@@ -195,7 +195,7 @@ export function NavbarClient({ company, navItems }: NavbarClientProps) {
               {/* Gradient CTA */}
               <Link
                 href="/contact"
-                className="hidden items-center gap-1.5 rounded-full bg-linear-to-r from-blue-600 to-cyan-500 px-5 py-2.5 text-xs font-semibold text-white shadow-lg shadow-blue-500/25 transition-all duration-300 hover:shadow-xl hover:shadow-blue-500/30 hover:scale-[1.03] md:inline-flex"
+                className="hidden items-center gap-1.5 rounded-full bg-linear-to-r from-primarymain to-secondarymain px-5 py-2.5 text-xs font-semibold text-white shadow-lg shadow-primarymain/25 transition-all duration-300 hover:shadow-xl hover:shadow-primarymain/30 hover:scale-[1.03] md:inline-flex"
               >
                 Get in Touch
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -215,7 +215,7 @@ export function NavbarClient({ company, navItems }: NavbarClientProps) {
 
               {/* Hamburger */}
               <button
-                className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-gray-600 transition-colors duration-200 hover:bg-gray-100 hover:text-gray-900 lg:hidden"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-gray-600 transition-colors duration-200 hover:bg-gray-100 hover:text-textforeground lg:hidden"
                 onClick={() => setIsOpen(!isOpen)}
                 aria-label={isOpen ? "Close menu" : "Open menu"}
               >
@@ -249,10 +249,10 @@ export function NavbarClient({ company, navItems }: NavbarClientProps) {
         <div className="flex h-full flex-col">
           {/* Header */}
           <div className="flex h-16 items-center justify-between border-b border-gray-100 px-5">
-            <span className="text-lg font-bold text-gray-900">Menu</span>
+            <span className="text-lg font-bold text-textforeground">Menu</span>
             <button
               onClick={() => setIsOpen(false)}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-gray-500 transition-colors hover:bg-gray-100 hover:text-textforeground"
             >
               <X className="h-5 w-5" />
             </button>
@@ -275,8 +275,8 @@ export function NavbarClient({ company, navItems }: NavbarClientProps) {
                     className={cn(
                       "flex items-center rounded-xl px-4 py-3 text-base font-medium transition-all duration-200",
                       isActive
-                        ? "bg-blue-50 text-primarymain"
-                        : "text-gray-600 hover:bg-gray-50 hover:text-gray-900",
+                        ? "bg-primarymain/5 text-primarymain"
+                        : "text-gray-600 hover:bg-gray-50 hover:text-textforeground",
                     )}
                   >
                     {item.label}
@@ -290,7 +290,7 @@ export function NavbarClient({ company, navItems }: NavbarClientProps) {
           <div className="space-y-3 border-t border-gray-100 p-4">
             <Link
               href="/contact"
-              className="flex items-center justify-center gap-2 rounded-full bg-linear-to-r from-blue-600 to-cyan-500 px-4 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-500/25 transition-all duration-300 hover:shadow-xl"
+              className="flex items-center justify-center gap-2 rounded-full bg-linear-to-r from-primarymain to-secondarymain px-4 py-3.5 text-sm font-semibold text-white shadow-lg shadow-primarymain/25 transition-all duration-300 hover:shadow-xl"
             >
               Get in Touch
               <ArrowRight className="h-4 w-4" />

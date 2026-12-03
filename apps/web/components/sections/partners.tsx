@@ -14,7 +14,7 @@ export default async function Partners() {
           <span className="text-xs font-bold uppercase tracking-[0.2em] text-primarymain">
             Our Clients & Partners
           </span>
-          <h2 className="mt-4 text-3xl font-extrabold text-gray-900 sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-extrabold text-textforeground sm:text-4xl">
             Trusted by employers worldwide
           </h2>
         </div>
