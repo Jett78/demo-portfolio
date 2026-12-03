@@ -72,7 +72,7 @@ export function Hero({ countries, categories }: HeroProps) {
 
             <motion.h1
               variants={item}
-              className="mt-7 text-4xl font-extrabold leading-[1.12] tracking-tight text-textforeground sm:text-5xl xl:text-[3.4rem]"
+              className="mt-7 text-3xl font-extrabold leading-[1.3] tracking-tight capitalize text-textforeground sm:text-4xl xl:text-[2.8rem]"
             >
               Connecting Nepali talent with{" "}
               <span className="bg-linear-to-r from-primarymain to-secondarymain bg-clip-text text-transparent">
