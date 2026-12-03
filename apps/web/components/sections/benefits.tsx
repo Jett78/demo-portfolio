@@ -29,13 +29,13 @@ const benefits = [
 
 export default function Benefits() {
   return (
-    <section className="bg-blue-50/60 py-24 sm:py-28">
+    <section className="bg-primarymain/5 py-24 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <span className="text-xs font-bold uppercase tracking-[0.2em] text-primarymain">
             The Benefits
           </span>
-          <h2 className="mt-4 text-3xl font-extrabold text-gray-900 sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-extrabold text-textforeground sm:text-4xl">
             A recruitment partner that actually cares
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-gray-600">
@@ -54,14 +54,14 @@ export default function Benefits() {
               viewport={{ once: true }}
               className="relative overflow-hidden rounded-3xl bg-white p-8 shadow-sm ring-1 ring-gray-950/5 transition-all duration-300 hover:shadow-xl"
             >
-              <span className="pointer-events-none absolute -top-3 right-4 text-[88px] font-extrabold leading-none text-transparent [-webkit-text-stroke:1.5px_#dbeafe]">
+              <span className="pointer-events-none absolute -top-3 right-4 text-[88px] font-extrabold leading-none text-transparent [-webkit-text-stroke:1.5px_color-mix(in_srgb,var(--color-primarymain)_18%,transparent)]">
                 {benefit.number}
               </span>
               <div className="relative">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-600/10">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primarymain/10">
                   <benefit.icon className="h-6 w-6 text-primarymain" />
                 </div>
-                <h3 className="mt-6 text-lg font-bold text-gray-900">
+                <h3 className="mt-6 text-lg font-bold text-textforeground">
                   {benefit.title}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-gray-600">

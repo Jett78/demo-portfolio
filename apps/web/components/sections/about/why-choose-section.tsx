@@ -42,11 +42,11 @@ export default function WhyChooseSection() {
             viewport={{ once: true }}
             className="lg:col-span-2 lg:sticky lg:top-24"
           >
-            <span className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-700 ring-1 ring-inset ring-blue-600/20">
+            <span className="inline-flex items-center gap-2 rounded-full bg-primarymain/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-primarymain ring-1 ring-inset ring-primarymain/20">
               <Sparkles className="h-3.5 w-3.5" />
               Why Us
             </span>
-            <h2 className="mt-6 text-2xl font-extrabold text-gray-900 sm:text-4xl">
+            <h2 className="mt-6 text-2xl font-extrabold text-textforeground sm:text-4xl">
               Built on trust,
               <span className="block text-primarymain">Run with care.</span>
             </h2>
@@ -65,14 +65,14 @@ export default function WhyChooseSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.07, duration: 0.4 }}
                 viewport={{ once: true }}
-                className="group relative rounded-xl border border-gray-200 bg-white p-6 transition-all hover:border-blue-200 hover:shadow-md hover:shadow-blue-50"
+                className="group relative rounded-xl border border-gray-200 bg-white p-6 transition-all hover:border-primarymain/20 hover:shadow-md hover:shadow-primarymain/5"
               >
                 <div className="flex items-start gap-4">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50 ring-1 ring-inset ring-blue-600/20 transition-colors group-hover:bg-blue-100">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primarymain/5 ring-1 ring-inset ring-primarymain/20 transition-colors group-hover:bg-primarymain/10">
                     <Check className="h-4 w-4 text-primarymain" />
                   </div>
                   <div>
-                    <h3 className="text-base font-semibold text-gray-900">{reason.title}</h3>
+                    <h3 className="text-base font-semibold text-textforeground">{reason.title}</h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-gray-500">
                       {reason.description}
                     </p>

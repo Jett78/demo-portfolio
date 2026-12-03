@@ -24,7 +24,7 @@ export default function TeamCard({ member }: TeamCardProps) {
               className="size-24 rounded-full object-cover ring-4 ring-white shadow-md"
             />
           ) : (
-            <div className="size-24 rounded-full bg-gradient-to-br from-primarymain to-cyan-500 flex items-center justify-center text-white font-bold text-3xl ring-4 ring-white shadow-md">
+            <div className="size-24 rounded-full bg-gradient-to-br from-primarymain to-secondarymain flex items-center justify-center text-white font-bold text-3xl ring-4 ring-white shadow-md">
               {member.name.charAt(0).toUpperCase()}
             </div>
           )}
@@ -35,7 +35,7 @@ export default function TeamCard({ member }: TeamCardProps) {
           )}
         </div>
 
-        <h3 className="mt-5 text-lg font-bold text-gray-900 group-hover:text-primarymain transition-colors">
+        <h3 className="mt-5 text-lg font-bold text-textforeground group-hover:text-primarymain transition-colors">
           {member.name}
         </h3>
 
