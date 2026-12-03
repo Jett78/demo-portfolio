@@ -14,7 +14,7 @@ export default function StatsBand() {
     <section className="relative overflow-hidden bg-slate-950 py-16">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(37,99,235,0.25),transparent)]" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">
+        <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-secondarymain">
           Let the Numbers Talk
         </p>
         <div className="mt-10 grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4">

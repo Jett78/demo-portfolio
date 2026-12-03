@@ -12,10 +12,10 @@ export default async function ServicesSection() {
     <section className="py-24 sm:py-32 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
-          <span className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-700 ring-1 ring-inset ring-blue-600/20">
+          <span className="inline-flex items-center gap-2 rounded-full bg-primarymain/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-primarymain ring-1 ring-inset ring-primarymain/20">
             Our Services
           </span>
-          <h2 className="mt-8 text-4xl font-extrabold text-gray-900 sm:text-5xl">
+          <h2 className="mt-8 text-4xl font-extrabold text-textforeground sm:text-5xl">
             What we <span className="text-primarymain">offer.</span>
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-gray-600 max-w-2xl mx-auto">
@@ -33,7 +33,7 @@ export default async function ServicesSection() {
                 href={`/services/${service.slug}`}
                 className="group relative bg-white rounded-2xl p-8 shadow-sm ring-1 ring-gray-950/5 hover:shadow-xl hover:ring-primarymain/20 transition-all duration-300"
               >
-                <h3 className="text-xl font-bold text-gray-900 group-hover:text-primarymain transition-colors">
+                <h3 className="text-xl font-bold text-textforeground group-hover:text-primarymain transition-colors">
                   {service.name}
                 </h3>
 

@@ -38,7 +38,7 @@ export default function ProcessSection() {
           <span className="text-xs font-bold uppercase tracking-[0.2em] text-primarymain">
             How It Works
           </span>
-          <h2 className="mt-4 text-3xl font-extrabold text-gray-900 sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-extrabold text-textforeground sm:text-4xl">
             Our recruitment process
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-gray-600">
@@ -57,13 +57,13 @@ export default function ProcessSection() {
               viewport={{ once: true }}
               className="relative rounded-3xl bg-white p-7 shadow-sm ring-1 ring-gray-950/5 transition-all duration-300 hover:shadow-lg"
             >
-              <span className="text-xs font-extrabold uppercase tracking-widest text-cyan-600">
+              <span className="text-xs font-extrabold uppercase tracking-widest text-secondarymain">
                 Step {i + 1}
               </span>
-              <div className="mt-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-blue-600 to-cyan-500 shadow-lg shadow-blue-500/20">
+              <div className="mt-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-primarymain to-secondarymain shadow-lg shadow-primarymain/20">
                 <step.icon className="h-6 w-6 text-white" />
               </div>
-              <h3 className="mt-5 text-base font-bold text-gray-900">
+              <h3 className="mt-5 text-base font-bold text-textforeground">
                 {step.title}
               </h3>
               <p className="mt-2.5 text-sm leading-relaxed text-gray-600">
@@ -73,8 +73,8 @@ export default function ProcessSection() {
           ))}
         </div>
 
-        <div className="mx-auto mt-10 max-w-3xl rounded-2xl bg-blue-50 px-6 py-5 text-center ring-1 ring-inset ring-blue-600/10">
-          <p className="text-sm leading-relaxed text-blue-900">
+        <div className="mx-auto mt-10 max-w-3xl rounded-2xl bg-primarymain/5 px-6 py-5 text-center ring-1 ring-inset ring-primarymain/10">
+          <p className="text-sm leading-relaxed text-primarymain">
             <span className="font-bold">Compliance & Transparency:</span> every
             step of our process follows the rules of the Department of Foreign
             Employment, Government of Nepal — from demand approval to the final
