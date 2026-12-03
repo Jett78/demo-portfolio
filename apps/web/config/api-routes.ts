@@ -22,4 +22,8 @@ export const API_ROUTES = {
   PERMISSION: `${API_BASE_URL}/permissions`,
   NAVIGATION: `${API_BASE_URL}/navigation`,
   BRAND: `${API_BASE_URL}/brands`,
+  JOB: `${API_BASE_URL}/jobs`,
+  JOB_COUNTRY: `${API_BASE_URL}/job-countries`,
+  JOB_CATEGORY: `${API_BASE_URL}/job-categories`,
+  APPLICANT: `${API_BASE_URL}/applicants`,
 } as const;

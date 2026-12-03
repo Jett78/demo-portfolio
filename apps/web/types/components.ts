@@ -50,3 +50,15 @@ export interface TeamMemberFormProps {
 export interface ServiceFormProps {
   service?: import("./service").Service;
 }
+
+export interface JobFormProps {
+  job?: import("./job").Job;
+}
+
+export interface JobCountryFormProps {
+  jobCountry?: import("./job-country").JobCountry;
+}
+
+export interface JobCategoryFormProps {
+  jobCategory?: import("./job-category").JobCategory;
+}

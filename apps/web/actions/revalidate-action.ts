@@ -52,3 +52,20 @@ export async function revalidateNavigation() {
 export async function revalidateBrands() {
   revalidateTag("brands", "max");
 }
+
+export async function revalidateJobs() {
+  revalidateTag("jobs", "max");
+}
+
+export async function revalidateJob(slug: string) {
+  revalidateTag("jobs", "max");
+  revalidateTag(`job-${slug}`, "max");
+}
+
+export async function revalidateJobCountries() {
+  revalidateTag("job-countries", "max");
+}
+
+export async function revalidateJobCategories() {
+  revalidateTag("job-categories", "max");
+}
