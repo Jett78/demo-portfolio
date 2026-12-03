@@ -11,6 +11,7 @@ import Partners from "@/components/sections/partners";
 import Certificates from "@/components/sections/certificates";
 import { Testimonials } from "@/components/sections/testimonials";
 import BlogSection from "@/components/sections/blog-section";
+import { FaqSection } from "@/components/sections/faq-section";
 import CtaBand from "@/components/sections/cta-band";
 import { getBlogs } from "@/actions/blog-action";
 import { getJobCountries } from "@/actions/job-country-action";
@@ -38,6 +39,7 @@ export default async function Home() {
       <Certificates />
       <Testimonials />
       <BlogSection posts={posts} />
+      <FaqSection />
       <CtaBand />
     </>
   );

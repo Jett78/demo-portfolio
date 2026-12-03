@@ -71,10 +71,10 @@ export default function GlobalError({
           <p className="text-sm text-gray-400">
             If the problem persists, please contact{" "}
             <a
-              href="mailto:support@nextjs.com"
+              href="mailto:support@example.com"
               className="text-primarymain font-bold hover:underline"
             >
-              support@nextjs.com
+              support@example.com
             </a>
           </p>
         </div>

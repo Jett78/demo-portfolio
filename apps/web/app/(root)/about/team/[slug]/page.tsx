@@ -33,7 +33,7 @@ export default async function TeamMemberPage({ params }: PageProps) {
   if (!member) notFound();
 
   return (
-    <section className="py-24 sm:py-32 bg-slate-50 min-h-screen">
+    <section className="pt-36 pb-24 sm:pt-44 sm:pb-32 bg-slate-50 min-h-screen">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <Link
           href="/about"

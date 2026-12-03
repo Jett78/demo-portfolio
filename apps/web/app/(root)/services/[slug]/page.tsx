@@ -55,7 +55,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
   return (
     <section className="relative overflow-hidden">
       {/* Hero */}
-      <div className="relative bg-primarymain pt-24 pb-16 sm:pt-32 sm:pb-24">
+      <div className="relative bg-primarymain pt-32 pb-16 sm:pt-40 sm:pb-20">
         {/* Background */}
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-blue-600/20 blur-3xl" />
@@ -105,7 +105,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             </h1>
 
             {service.shortDescription && (
-              <p className="mt-6 text-lg leading-relaxed text-foreground max-w-2xl">
+              <p className="mt-6 text-lg leading-relaxed text-white/80 max-w-2xl">
                 {service.shortDescription}
               </p>
             )}
@@ -198,15 +198,15 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                   <h2 className="text-xl font-bold text-slate-900 mb-2">
                     What&apos;s included
                   </h2>
-                  <div className="h-1 w-12 rounded-full bg-emerald-500 mb-6" />
+                  <div className="h-1 w-12 rounded-full bg-blue-600 mb-6" />
                   <ul className="grid gap-4 sm:grid-cols-2">
                     {service.features.map((feature, i) => (
                       <li
                         key={i}
                         className="flex items-start gap-3 rounded-2xl bg-slate-50 p-4"
                       >
-                        <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 mt-0.5">
-                          <Check className="h-3.5 w-3.5 text-emerald-600" />
+                        <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-100 mt-0.5">
+                          <Check className="h-3.5 w-3.5 text-blue-600" />
                         </div>
                         <span className="text-sm font-medium text-slate-700">
                           {feature}
@@ -220,14 +220,15 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
             {/* Sidebar */}
             <div className="lg:col-span-1">
-              <div className="sticky top-8 space-y-6">
+              <div className="sticky top-32 space-y-6">
                 {/* CTA Card */}
                 <div className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-900/5">
                   <h3 className="text-lg font-bold text-slate-900 mb-2">
                     Ready to get started?
                   </h3>
                   <p className="text-sm text-slate-500 mb-6">
-                    Contact us today to discuss your project requirements.
+                    Talk to our team today — whether you are a worker planning
+                    to go abroad or an employer looking to hire from Nepal.
                   </p>
                   <Link
                     href="/contact"
@@ -248,7 +249,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                       {service.offerPrice && (
                         <div className="flex items-center justify-between">
                           <span className="text-sm text-slate-500">You save</span>
-                          <span className="text-sm font-bold text-emerald-600">
+                          <span className="text-sm font-bold text-blue-600">
                             {formatPrice((service.price ?? 0) - (service.offerPrice ?? 0))}
                           </span>
                         </div>

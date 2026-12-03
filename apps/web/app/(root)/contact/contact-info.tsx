@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
+import { Phone, Mail, MapPin, MessageCircle, Clock, ShieldCheck } from "lucide-react";
+import { LICENCE_TEXT } from "@/lib/site";
 
 interface ContactInfoProps {
   companyInfo: {
@@ -16,7 +17,7 @@ interface ContactInfoProps {
 
 const ContactInfo = ({ companyInfo }: ContactInfoProps) => {
   const phoneNumber = companyInfo?.phoneNumber || "+977-9800000000";
-  const email = companyInfo?.email || "info@nextjs.com";
+  const email = companyInfo?.email || "info@example.com";
   const address = companyInfo?.address || "Kathmandu, Nepal";
   const whatsappNumber = companyInfo?.whatsappNumber || "+977-9800000000";
 
@@ -45,13 +46,23 @@ const ContactInfo = ({ companyInfo }: ContactInfoProps) => {
       desc: whatsappNumber,
       href: `https://wa.me/${whatsappNumber.replace(/[^0-9]/g, "")}`,
     },
+    {
+      icon: <Clock className="h-6 w-6" />,
+      title: "Office Hours",
+      desc: "Sunday – Friday, 10:00 AM – 5:00 PM",
+      href: null,
+    },
   ];
 
   return (
     <div className="text-white">
       <h4 className="font-bold text-xl mb-2">Contact Information</h4>
-      <p className="text-white/90 text-sm mb-8">
+      <p className="text-white/90 text-sm mb-3">
         Get in touch with us through any of these channels
+      </p>
+      <p className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white/90 mb-8">
+        <ShieldCheck className="h-3.5 w-3.5 text-cyan-300" />
+        {LICENCE_TEXT}
       </p>
 
       <div className="space-y-5 mb-10">

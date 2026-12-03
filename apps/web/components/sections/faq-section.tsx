@@ -19,7 +19,7 @@ export async function FaqSection() {
         <PageHeader
           title="Frequently Asked Questions"
           subtitle="FAQ"
-          desc="Find answers to common questions about our services and products."
+          desc="Find answers to common questions about foreign employment, costs, documents and our recruitment process."
         />
 
         <div className="mx-auto mt-16 max-w-3xl">

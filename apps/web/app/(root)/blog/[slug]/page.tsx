@@ -1,7 +1,11 @@
 import { notFound } from "next/navigation";
-import { getBlogBySlug, getAllBlogSlugs } from "@/actions/blog-action";
+import Link from "next/link";
+import { getBlogBySlug, getAllBlogSlugs, getBlogs } from "@/actions/blog-action";
+import { getCompanyProfile } from "@/actions/company-profile-action";
 import BackButton from "@/components/buttons/back-button";
 import SocialShare from "@/components/buttons/social-share-button";
+import { BlogCard } from "@/components/blog-card";
+import CtaBand from "@/components/sections/cta-band";
 import type { Metadata } from "next";
 import type { BlogPostPageProps } from "@/types/components";
 import Image from "next/image";
@@ -72,13 +76,19 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     notFound();
   }
 
+  const [company, latestPosts] = await Promise.all([
+    getCompanyProfile(),
+    getBlogs({ take: 4, isActive: true }),
+  ]);
+  const relatedPosts = latestPosts.filter((p) => p.slug !== blog.slug).slice(0, 3);
+
   const imageUrl = blog.imageKey || blog.seoMeta?.ogImageKey;
 
   return (
     <article className="min-h-screen bg-background">
       {/* Hero */}
       <div className="relative bg-primarymain pt-32 pb-16 sm:pt-40 sm:pb-20">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(120,119,198,0.12),transparent)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(34,211,238,0.18),transparent)]" />
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 relative">
           <BackButton />
 
@@ -131,15 +141,41 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       </div>
 
       {/* Footer */}
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24">
-        <div className="flex items-center justify-between rounded-2xl bg-gray-50 px-8 py-6 ring-1 ring-gray-900/5">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 pb-16">
+        <div className="flex items-center justify-between rounded-2xl bg-blue-50/60 px-8 py-6 ring-1 ring-blue-600/10">
           <div>
             <p className="text-sm text-gray-400">Written by</p>
-            <p className="mt-0.5 text-sm font-semibold text-gray-900">Admin</p>
+            <p className="mt-0.5 text-sm font-semibold text-gray-900">
+              {company?.companyName || "Our Team"}
+            </p>
           </div>
           <SocialShare slug={blog.slug} title={blog.title} />
         </div>
       </div>
+
+      {/* Related articles */}
+      {relatedPosts.length > 0 && (
+        <div className="mx-auto max-w-7xl px-4 pb-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between">
+            <h2 className="text-2xl font-extrabold text-gray-900">
+              More articles
+            </h2>
+            <Link
+              href="/blog"
+              className="text-sm font-semibold text-primarymain hover:underline"
+            >
+              View all
+            </Link>
+          </div>
+          <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {relatedPosts.map((post) => (
+              <BlogCard key={post.id} blog={post} />
+            ))}
+          </div>
+        </div>
+      )}
+
+      <CtaBand />
     </article>
   );
 }
