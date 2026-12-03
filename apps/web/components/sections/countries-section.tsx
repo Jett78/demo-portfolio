@@ -45,40 +45,49 @@ export default async function CountriesSection() {
           </p>
         </div>
 
-        <div className="mt-14 space-y-10">
+        <div className="mt-14 space-y-12">
           {grouped.map((group) => (
             <div key={group.region}>
               <h3 className="text-center text-xs font-bold uppercase tracking-[0.25em] text-gray-400">
                 {REGION_LABELS[group.region]}
               </h3>
-              <div className="mt-5 flex flex-wrap justify-center gap-3">
+              <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {group.countries.map((country: JobCountry) => {
                   const count = countMap.get(country.id) || 0;
                   return (
                     <Link
                       key={country.id}
                       href={`/jobs?countryId=${country.id}`}
-                      className="group inline-flex items-center gap-2.5 rounded-full bg-white py-2.5 pl-4 pr-5 shadow-xs ring-1 ring-gray-950/5 transition-all duration-300 hover:shadow-xs hover:ring-primarymain/25"
+                      className="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-xs ring-1 ring-gray-950/5 transition-all duration-300 hover:shadow-xs hover:ring-primarymain/25"
                     >
-                      {country.imageKey ? (
-                        <Image
-                          src={country.imageKey}
-                          alt={country.name}
-                          width={28}
-                          height={28}
-                          className="h-7 w-7 rounded-full object-cover"
-                        />
-                      ) : (
-                        <span className="text-xl leading-none">
-                          {country.flagEmoji || "🌐"}
-                        </span>
-                      )}
-                      <span className="text-sm font-semibold text-gray-800 group-hover:text-primarymain">
-                        {country.name}
-                      </span>
-                      <span className="rounded-full bg-primarymain/5 px-2 py-0.5 text-xs font-bold text-primarymain">
-                        {count} {count === 1 ? "job" : "jobs"}
-                      </span>
+                      <div className="relative aspect-[16/10] w-full overflow-hidden">
+                        {country.imageKey ? (
+                          <Image
+                            src={country.imageKey}
+                            alt={country.name}
+                            fill
+                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                            className="object-cover"
+                          />
+                        ) : (
+                          <div className="flex h-full w-full items-center justify-center bg-primarymain/5">
+                            <span className="text-6xl leading-none">
+                              {country.flagEmoji || "🌐"}
+                            </span>
+                          </div>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-3 p-5">
+                        <div className="min-w-0">
+                          <p className="truncate text-base font-semibold text-textforeground transition-colors group-hover:text-primarymain">
+                            {country.name}
+                          </p>
+                          <span className="mt-1.5 inline-flex rounded-full bg-primarymain/5 px-2.5 py-0.5 text-xs font-bold text-primarymain">
+                            {count} {count === 1 ? "job" : "jobs"}
+                          </span>
+                        </div>
+                        <ArrowRight className="ml-auto h-5 w-5 shrink-0 text-gray-300 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-primarymain" />
+                      </div>
                     </Link>
                   );
                 })}

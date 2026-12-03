@@ -1,11 +1,14 @@
-import Image from "next/image";
 import { getBrands } from "@/actions/brand-action";
+import PartnerCard from "../cards/partner-card";
+import PartnersSlider from "./partners-slider";
 
 export default async function Partners() {
   const brands = await getBrands();
   const active = brands.filter((b) => b.isActive);
 
   if (active.length === 0) return null;
+
+  const showSlider = active.length > 5;
 
   return (
     <section className="py-20 sm:py-24">
@@ -19,25 +22,17 @@ export default async function Partners() {
           </h2>
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center justify-center gap-x-12 gap-y-8">
-          {active.map((brand) =>
-            brand.imageKey ? (
-              <Image
-                key={brand.id}
-                src={brand.imageKey}
-                alt={brand.name}
-                width={140}
-                height={56}
-                className="h-12 w-auto object-contain opacity-70 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0"
-              />
-            ) : (
-              <span
-                key={brand.id}
-                className="text-lg font-extrabold tracking-tight text-gray-400 transition-colors hover:text-gray-700"
-              >
-                {brand.name}
-              </span>
-            )
+        <div className="mt-12">
+          {showSlider ? (
+            <PartnersSlider brands={active} />
+          ) : (
+            <div className="flex flex-wrap items-stretch justify-center gap-5">
+              {active.map((brand) => (
+                <div key={brand.id} className="w-full max-w-56 sm:w-56">
+                  <PartnerCard brand={brand} />
+                </div>
+              ))}
+            </div>
           )}
         </div>
       </div>
