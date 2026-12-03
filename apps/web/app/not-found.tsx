@@ -5,7 +5,7 @@ import PrimaryButton from "@/components/ui/primary-button";
 
 const PageNotFound = () => {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-blue-50/50 px-4">
+    <div className="min-h-screen flex items-center justify-center bg-primarymain/5 px-4">
       <div className="max-w-md w-full text-center space-y-8">
         {/* 404 Illustration */}
         <div className="relative inline-flex items-center justify-center">
@@ -26,7 +26,7 @@ const PageNotFound = () => {
           <h1 className="text-7xl font-black text-primarymain tracking-tight">
             404
           </h1>
-          <h2 className="text-2xl font-black text-gray-900 tracking-tight">
+          <h2 className="text-2xl font-black text-textforeground tracking-tight">
             Page Not Found
           </h2>
           <p className="text-gray-500 font-medium leading-relaxed max-w-sm mx-auto">

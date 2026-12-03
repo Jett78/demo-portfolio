@@ -15,7 +15,7 @@ export default function JobCard({ job }: { job: Job }) {
   return (
     <div className="group flex h-full flex-col rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-950/5 transition-all duration-300 hover:shadow-xl hover:ring-primarymain/20">
       <div className="flex items-start justify-between gap-3">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 ring-1 ring-inset ring-blue-600/20">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-primarymain/5 px-3 py-1 text-xs font-semibold text-primarymain ring-1 ring-inset ring-primarymain/20">
           <MapPin className="h-3.5 w-3.5" />
           {job.country?.flagEmoji ? `${job.country.flagEmoji} ` : ""}
           {job.country?.name || "—"}
@@ -25,7 +25,7 @@ export default function JobCard({ job }: { job: Job }) {
         </span>
       </div>
 
-      <h3 className="mt-4 text-lg font-bold leading-snug text-gray-900 transition-colors group-hover:text-primarymain">
+      <h3 className="mt-4 text-lg font-bold leading-snug text-textforeground transition-colors group-hover:text-primarymain">
         <Link href={`/jobs/${job.slug}`}>{job.title}</Link>
       </h3>
 

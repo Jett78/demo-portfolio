@@ -12,12 +12,12 @@ function getInitials(name: string): string {
 }
 
 const avatarColors = [
-  "from-blue-600 to-cyan-500",
-  "from-cyan-500 to-blue-600",
-  "from-blue-700 to-blue-500",
-  "from-sky-500 to-cyan-400",
-  "from-blue-500 to-cyan-600",
-  "from-cyan-600 to-blue-600",
+  "from-primarymain to-secondarymain",
+  "from-secondarymain to-primarymain",
+  "from-primarymain to-primarymain",
+  "from-primarymain to-secondarymain",
+  "from-primarymain to-secondarymain",
+  "from-secondarymain to-primarymain",
 ];
 
 function getAvatarColor(name: string): string {
@@ -46,7 +46,7 @@ const TestimonialCard = ({
       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 24 24"
-        className="text-primary/20 group-hover:text-primary/40 absolute top-6 right-6 h-10 w-10 transition-colors"
+        className="text-primarymain/20 group-hover:text-primarymain/40 absolute top-6 right-6 h-10 w-10 transition-colors"
       >
         <path
           fill="currentColor"
@@ -64,12 +64,12 @@ const TestimonialCard = ({
               alt={testimonial.name}
               width={56}
               height={56}
-              className="ring-primary/20 h-14 w-14 rounded-full object-cover ring-2"
+              className="ring-primarymain/20 h-14 w-14 rounded-full object-cover ring-2"
             />
           ) : (
             <div
               className={cn(
-                "flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br text-sm font-semibold text-white ring-2 ring-primary/20",
+                "flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br text-sm font-semibold text-white ring-2 ring-primarymain/20",
                 getAvatarColor(testimonial.name)
               )}
             >
@@ -79,7 +79,7 @@ const TestimonialCard = ({
         </div>
 
         <div>
-          <p className="text-sm font-semibold text-zinc-900">
+          <p className="text-sm font-semibold text-textforeground">
             {testimonial.name}
           </p>
           {testimonial.designation && (

@@ -43,12 +43,12 @@ function FeaturedCard({ blog }: { blog: Blog }) {
               {formatDate(blog.createdAt)}
             </time>
             <span className="h-1 w-1 rounded-full bg-gray-300" />
-            <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-blue-600 ring-1 ring-inset ring-blue-500/20">
+            <span className="rounded-full bg-primarymain/5 px-2.5 py-0.5 text-primarymain ring-1 ring-inset ring-primarymain/20">
               Featured
             </span>
           </div>
 
-          <h2 className="mt-4 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl group-hover:text-blue-600 transition-colors">
+          <h2 className="mt-4 text-2xl font-bold tracking-tight text-textforeground sm:text-3xl group-hover:text-primarymain transition-colors">
             {blog.title}
           </h2>
 
@@ -58,7 +58,7 @@ function FeaturedCard({ blog }: { blog: Blog }) {
             </p>
           )}
 
-          <div className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
+          <div className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-textforeground group-hover:text-primarymain transition-colors">
             Read article
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </div>
@@ -93,7 +93,7 @@ function DefaultCard({ blog }: { blog: Blog }) {
             {formatDate(blog.createdAt)}
           </time>
 
-          <h3 className="mt-3 text-lg font-semibold leading-snug text-gray-900 group-hover:text-blue-600 transition-colors line-clamp-2">
+          <h3 className="mt-3 text-lg font-semibold leading-snug text-textforeground group-hover:text-primarymain transition-colors line-clamp-2">
             {blog.title}
           </h3>
 
@@ -104,7 +104,7 @@ function DefaultCard({ blog }: { blog: Blog }) {
           )}
 
           <div className="mt-auto pt-6">
-            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
+            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-textforeground group-hover:text-primarymain transition-colors">
               Read more
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
             </span>
