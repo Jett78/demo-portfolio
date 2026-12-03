@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { ArrowRight, Mail, Menu, Phone, ShieldCheck, X } from "lucide-react";
+import { Menu, ShieldCheck, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { CompanyProfile } from "@/types/company-profile";
 import { LICENCE_TEXT } from "@/lib/site";
@@ -99,36 +99,6 @@ export function NavbarClient({ company, navItems }: NavbarClientProps) {
           showNavbar ? "translate-y-0" : "-translate-y-full",
         )}
       >
-        {/* Top strip */}
-        <div className="hidden bg-slate-950 text-white sm:block">
-          <div className="mx-auto flex h-9 max-w-7xl items-center justify-between px-4 text-xs sm:px-6 lg:px-8">
-            <span className="inline-flex items-center gap-1.5 font-medium text-white/85">
-              <ShieldCheck className="h-3.5 w-3.5 text-secondarymain" />
-              {LICENCE_TEXT}
-            </span>
-            <div className="flex items-center gap-5">
-              {company?.phoneNumber && (
-                <a
-                  href={`tel:${company.phoneNumber}`}
-                  className="inline-flex items-center gap-1.5 text-white/85 transition-colors hover:text-white"
-                >
-                  <Phone className="h-3.5 w-3.5 text-secondarymain" />
-                  {company.phoneNumber}
-                </a>
-              )}
-              {company?.email && (
-                <a
-                  href={`mailto:${company.email}`}
-                  className="hidden items-center gap-1.5 text-white/85 transition-colors hover:text-white md:inline-flex"
-                >
-                  <Mail className="h-3.5 w-3.5 text-secondarymain" />
-                  {company.email}
-                </a>
-              )}
-            </div>
-          </div>
-        </div>
-
         <header className="border-b border-gray-200 bg-white/95 backdrop-blur">
           <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:h-20 sm:px-6 lg:px-8">
             {/* Logo */}
@@ -183,23 +153,6 @@ export function NavbarClient({ company, navItems }: NavbarClientProps) {
                   );
                 })}
               </nav>
-
-              {/* Jobs button */}
-              <Link
-                href="/jobs"
-                className="hidden items-center rounded-full bg-slate-950 px-5 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:bg-slate-800 md:inline-flex"
-              >
-                Jobs
-              </Link>
-
-              {/* Gradient CTA */}
-              <Link
-                href="/contact"
-                className="hidden items-center gap-1.5 rounded-full bg-linear-to-r from-primarymain to-secondarymain px-5 py-2.5 text-xs font-semibold text-white shadow-xs shadow-primarymain/25 transition-all duration-300 hover:shadow-xs hover:shadow-primarymain/30 hover:scale-[1.03] md:inline-flex"
-              >
-                Get in Touch
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
 
               {/* WhatsApp button */}
               {company?.whatsappNumber && (
@@ -288,13 +241,6 @@ export function NavbarClient({ company, navItems }: NavbarClientProps) {
 
           {/* CTAs */}
           <div className="space-y-3 border-t border-gray-100 p-4">
-            <Link
-              href="/contact"
-              className="flex items-center justify-center gap-2 rounded-full bg-linear-to-r from-primarymain to-secondarymain px-4 py-3.5 text-sm font-semibold text-white shadow-xs shadow-primarymain/25 transition-all duration-300 hover:shadow-xs"
-            >
-              Get in Touch
-              <ArrowRight className="h-4 w-4" />
-            </Link>
             {company?.whatsappNumber && (
               <Link
                 href={`https://wa.me/${company.whatsappNumber}`}
