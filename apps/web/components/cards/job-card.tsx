@@ -22,27 +22,27 @@ export default function JobCard({ job }: { job: Job }) {
   const benefits = job.benefits?.filter(Boolean) ?? [];
 
   return (
-    <div className="group flex h-full flex-col rounded-2xl bg-white p-6 shadow-xs ring-1 ring-gray-950/5 transition-all duration-300 hover:shadow-xs hover:ring-primarymain/20">
+    <div className="group flex h-full flex-col rounded-2xl bg-white p-6 shadow-xs ring-1 ring-gray-950/5 transition-all duration-300 hover:shadow-xs hover:ring-slate-900/10">
       <div className="flex items-start justify-between gap-3">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-primarymain/5 px-3 py-1 text-xs font-semibold text-primarymain ring-1 ring-inset ring-primarymain/20">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
           <MapPin className="h-3.5 w-3.5" />
           {job.country?.flagEmoji ? `${job.country.flagEmoji} ` : ""}
           {job.country?.name || "—"}
         </span>
         <span className="flex shrink-0 items-center gap-2">
           {job.featured && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-primarymain px-2.5 py-1 text-xs font-semibold text-white">
+            <span className="inline-flex items-center gap-1 rounded-full bg-slate-900 px-2.5 py-1 text-xs font-semibold text-white">
               <Star className="h-3 w-3 fill-current" />
               Featured
             </span>
           )}
-          <span className="rounded-full bg-secondarymain/10 px-3 py-1 text-xs font-semibold text-secondarymain ring-1 ring-inset ring-secondarymain/20">
+          <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-600 ring-1 ring-inset ring-slate-200">
             {job.jobType}
           </span>
         </span>
       </div>
 
-      <h3 className="mt-4 line-clamp-2 text-lg font-bold leading-snug text-textforeground transition-colors group-hover:text-primarymain">
+      <h3 className="mt-4 line-clamp-2 text-lg font-bold leading-snug text-slate-900">
         <Link href={`/jobs/${job.slug}`}>{job.title}</Link>
       </h3>
 
