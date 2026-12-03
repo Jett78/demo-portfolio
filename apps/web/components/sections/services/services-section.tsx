@@ -31,7 +31,7 @@ export default async function ServicesSection() {
               <Link
                 key={service.id}
                 href={`/services/${service.slug}`}
-                className="group relative bg-white rounded-2xl p-8 shadow-sm ring-1 ring-gray-950/5 hover:shadow-xl hover:ring-primarymain/20 transition-all duration-300"
+                className="group relative bg-white rounded-2xl p-8 shadow-xs ring-1 ring-gray-950/5 hover:shadow-xs hover:ring-primarymain/20 transition-all duration-300"
               >
                 <h3 className="text-xl font-bold text-textforeground group-hover:text-primarymain transition-colors">
                   {service.name}

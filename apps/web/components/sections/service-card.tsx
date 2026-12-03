@@ -21,7 +21,7 @@ export function ServiceCard({ service, index }: ServiceCardProps) {
       }`}
     >
       <div
-        className={`relative h-full overflow-hidden rounded-3xl bg-white transition-all duration-500 hover:shadow-2xl hover:shadow-slate-200/50 ${
+        className={`relative h-full overflow-hidden rounded-3xl bg-white transition-all duration-500 hover:shadow-xs hover:shadow-slate-200/50 ${
           isFeatured ? "" : ""
         }`}
       >
@@ -41,7 +41,7 @@ export function ServiceCard({ service, index }: ServiceCardProps) {
 
             {isFeatured && (
               <div className="absolute top-4 left-4">
-                <div className="flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 shadow-lg backdrop-blur-sm">
+                <div className="flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 shadow-xs backdrop-blur-sm">
                   <Sparkles className="h-3.5 w-3.5 text-primarymain" />
                   <span className="text-xs font-semibold text-primarymain">Featured</span>
                 </div>
@@ -50,7 +50,7 @@ export function ServiceCard({ service, index }: ServiceCardProps) {
 
             {(service.price || service.offerPrice) && (
               <div className="absolute top-4 right-4">
-                <div className="rounded-xl bg-white/95 px-3 py-1.5 shadow-lg backdrop-blur-sm">
+                <div className="rounded-xl bg-white/95 px-3 py-1.5 shadow-xs backdrop-blur-sm">
                   {service.offerPrice ? (
                     <div className="flex items-baseline gap-1">
                       <span className="text-xs text-slate-400 line-through">

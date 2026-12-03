@@ -55,12 +55,12 @@ export default function ProcessSection() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.1, duration: 0.45 }}
               viewport={{ once: true }}
-              className="relative rounded-3xl bg-white p-7 shadow-sm ring-1 ring-gray-950/5 transition-all duration-300 hover:shadow-lg"
+              className="relative rounded-3xl bg-white p-7 shadow-xs ring-1 ring-gray-950/5 transition-all duration-300 hover:shadow-xs"
             >
               <span className="text-xs font-extrabold uppercase tracking-widest text-secondarymain">
                 Step {i + 1}
               </span>
-              <div className="mt-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-primarymain to-secondarymain shadow-lg shadow-primarymain/20">
+              <div className="mt-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-primarymain to-secondarymain shadow-xs shadow-primarymain/20">
                 <step.icon className="h-6 w-6 text-white" />
               </div>
               <h3 className="mt-5 text-base font-bold text-textforeground">

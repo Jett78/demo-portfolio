@@ -143,7 +143,7 @@ export function NavbarClient({ company, navItems }: NavbarClientProps) {
                 />
               ) : (
                 <>
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-linear-to-br from-primarymain to-secondarymain text-sm font-bold text-white shadow-lg shadow-primarymain/20">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-linear-to-br from-primarymain to-secondarymain text-sm font-bold text-white shadow-xs shadow-primarymain/20">
                     {company?.companyName?.charAt(0) || "M"}
                   </div>
                   <span className="hidden text-base font-extrabold tracking-tight text-textforeground lg:block">
@@ -195,7 +195,7 @@ export function NavbarClient({ company, navItems }: NavbarClientProps) {
               {/* Gradient CTA */}
               <Link
                 href="/contact"
-                className="hidden items-center gap-1.5 rounded-full bg-linear-to-r from-primarymain to-secondarymain px-5 py-2.5 text-xs font-semibold text-white shadow-lg shadow-primarymain/25 transition-all duration-300 hover:shadow-xl hover:shadow-primarymain/30 hover:scale-[1.03] md:inline-flex"
+                className="hidden items-center gap-1.5 rounded-full bg-linear-to-r from-primarymain to-secondarymain px-5 py-2.5 text-xs font-semibold text-white shadow-xs shadow-primarymain/25 transition-all duration-300 hover:shadow-xs hover:shadow-primarymain/30 hover:scale-[1.03] md:inline-flex"
               >
                 Get in Touch
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -206,7 +206,7 @@ export function NavbarClient({ company, navItems }: NavbarClientProps) {
                 <Link
                   href={`https://wa.me/${company.whatsappNumber}`}
                   target="_blank"
-                  className="hidden items-center gap-2 rounded-full bg-emerald-500 px-4 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:bg-emerald-600 hover:shadow-sm hover:shadow-emerald-500/30 hover:scale-105 xl:inline-flex"
+                  className="hidden items-center gap-2 rounded-full bg-emerald-500 px-4 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:bg-emerald-600 hover:shadow-xs hover:shadow-emerald-500/30 hover:scale-105 xl:inline-flex"
                 >
                   <WhatsAppIcon className="h-5 w-5" />
                   <span>WhatsApp Us</span>
@@ -242,7 +242,7 @@ export function NavbarClient({ company, navItems }: NavbarClientProps) {
       {/* Mobile menu */}
       <div
         className={cn(
-          "fixed top-0 right-0 z-50 h-full w-[80%] max-w-sm bg-white shadow-2xl transition-transform duration-300 ease-out lg:hidden",
+          "fixed top-0 right-0 z-50 h-full w-[80%] max-w-sm bg-white shadow-xs transition-transform duration-300 ease-out lg:hidden",
           isOpen ? "translate-x-0" : "translate-x-full",
         )}
       >
@@ -290,7 +290,7 @@ export function NavbarClient({ company, navItems }: NavbarClientProps) {
           <div className="space-y-3 border-t border-gray-100 p-4">
             <Link
               href="/contact"
-              className="flex items-center justify-center gap-2 rounded-full bg-linear-to-r from-primarymain to-secondarymain px-4 py-3.5 text-sm font-semibold text-white shadow-lg shadow-primarymain/25 transition-all duration-300 hover:shadow-xl"
+              className="flex items-center justify-center gap-2 rounded-full bg-linear-to-r from-primarymain to-secondarymain px-4 py-3.5 text-sm font-semibold text-white shadow-xs shadow-primarymain/25 transition-all duration-300 hover:shadow-xs"
             >
               Get in Touch
               <ArrowRight className="h-4 w-4" />
@@ -299,7 +299,7 @@ export function NavbarClient({ company, navItems }: NavbarClientProps) {
               <Link
                 href={`https://wa.me/${company.whatsappNumber}`}
                 target="_blank"
-                className="flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-3.5 text-sm font-semibold text-white shadow-lg shadow-emerald-500/25 transition-all duration-300 hover:bg-emerald-600 hover:shadow-xl"
+                className="flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-3.5 text-sm font-semibold text-white shadow-xs shadow-emerald-500/25 transition-all duration-300 hover:bg-emerald-600 hover:shadow-xs"
               >
                 <WhatsAppIcon className="h-5 w-5" />
                 Chat on WhatsApp
