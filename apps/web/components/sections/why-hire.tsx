@@ -43,7 +43,7 @@ export default function WhyHire() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_80%_0%,rgba(37,99,235,0.25),transparent)]" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-400">
+          <span className="text-xs font-bold uppercase tracking-[0.2em] text-secondarymain">
             Global Workforce
           </span>
           <h2 className="mt-4 text-3xl font-extrabold text-white sm:text-4xl">
@@ -66,7 +66,7 @@ export default function WhyHire() {
               viewport={{ once: true }}
               className="rounded-3xl bg-white/5 p-7 ring-1 ring-white/10 transition-colors hover:bg-white/10"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-blue-600 to-cyan-500">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-primarymain to-secondarymain">
                 <point.icon className="h-6 w-6 text-white" />
               </div>
               <h3 className="mt-5 text-base font-bold text-white">
@@ -82,7 +82,7 @@ export default function WhyHire() {
         <div className="mt-12">
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-blue-600 to-cyan-500 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-500/25 transition-all duration-300 hover:shadow-xl hover:scale-[1.03]"
+            className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-primarymain to-secondarymain px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-primarymain/25 transition-all duration-300 hover:shadow-xl hover:scale-[1.03]"
           >
             Request Nepali Workforce
             <ArrowRight className="h-4 w-4" />
