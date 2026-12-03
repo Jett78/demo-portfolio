@@ -73,7 +73,7 @@ const navigation: NavItem[] = [
       { name: "Team", href: "/dashboard/team", icon: UsersRound, permission: "team.read" },
       { name: "Services", href: "/dashboard/services", icon: Briefcase, permission: "service.read" },
       { name: "FAQs", href: "/dashboard/faqs", icon: HelpCircle, permission: "faq.read" },
-      { name: "Brands", href: "/dashboard/brands", icon: Star, permission: "brand.read" },
+      { name: "Affiliated Companies", href: "/dashboard/brands", icon: Star, permission: "brand.read" },
     ],
   },
   {

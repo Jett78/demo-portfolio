@@ -52,7 +52,7 @@ export default function BrandsPage() {
     },
     {
       key: "name",
-      label: "Brand",
+      label: "Company",
       render: (row) => (
         <div className="flex items-center gap-3">
           {row.imageKey ? (
@@ -98,7 +98,7 @@ export default function BrandsPage() {
             id={row.id}
             endpoint={API_ROUTES.BRAND}
             queryKey="brands"
-            entityName="brand"
+            entityName="affiliated company"
             onSuccess={revalidateBrands}
           />
         </div>
@@ -117,8 +117,8 @@ export default function BrandsPage() {
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
       <DashboardHeading
-        title="Brands"
-        description="Manage your brand logos."
+        title="Affiliated Companies"
+        description="Manage the companies you are affiliated with and their logos."
         path="brands"
       />
       <div className="relative w-full shrink-0">

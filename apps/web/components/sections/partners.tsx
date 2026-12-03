@@ -12,10 +12,10 @@ export default async function Partners() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <span className="text-xs font-bold uppercase tracking-[0.2em] text-primarymain">
-            Our Clients & Partners
+            Our Affiliations
           </span>
           <h2 className="mt-4 text-3xl font-extrabold text-textforeground sm:text-4xl">
-            Trusted by employers worldwide
+            Companies We Are Affiliated With
           </h2>
         </div>
 

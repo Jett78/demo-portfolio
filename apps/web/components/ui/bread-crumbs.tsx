@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import Link from "next/link";
 
-const BreadCrumbs = ({ path, page }: { path: string; page: string }) => {
+const BreadCrumbs = ({ path, page, label }: { path: string; page: string; label?: string }) => {
   return (
     <Breadcrumb>
       <BreadcrumbList>
@@ -24,7 +24,7 @@ const BreadCrumbs = ({ path, page }: { path: string; page: string }) => {
         <BreadcrumbItem>
           <BreadcrumbLink asChild>
             <Link href={`/dashboard/${path}`} className="capitalize text-xs">
-              {path}
+              {label || path}
             </Link>
           </BreadcrumbLink>
         </BreadcrumbItem>

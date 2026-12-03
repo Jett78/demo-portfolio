@@ -130,10 +130,10 @@ async function seed() {
       { resource: 'faq', action: 'edit', key: 'faq.edit', description: 'Edit existing FAQs' },
       { resource: 'faq', action: 'delete', key: 'faq.delete', description: 'Delete FAQs' },
       
-      { resource: 'brand', action: 'read', key: 'brand.read', description: 'View brands' },
-      { resource: 'brand', action: 'create', key: 'brand.create', description: 'Create new brands' },
-      { resource: 'brand', action: 'edit', key: 'brand.edit', description: 'Edit existing brands' },
-      { resource: 'brand', action: 'delete', key: 'brand.delete', description: 'Delete brands' },
+      { resource: 'brand', action: 'read', key: 'brand.read', description: 'View affiliated companies' },
+      { resource: 'brand', action: 'create', key: 'brand.create', description: 'Create new affiliated companies' },
+      { resource: 'brand', action: 'edit', key: 'brand.edit', description: 'Edit existing affiliated companies' },
+      { resource: 'brand', action: 'delete', key: 'brand.delete', description: 'Delete affiliated companies' },
       
       { resource: 'user', action: 'read', key: 'user.read', description: 'View users' },
       { resource: 'user', action: 'create', key: 'user.create', description: 'Create new users' },

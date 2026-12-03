@@ -31,7 +31,7 @@ export function BrandForm({ brand }: BrandFormProps) {
   const isPending = isEditing ? put.isPending : create.isPending;
 
   const { onSuccess, onError } = useFormSubmit({
-    entityName: "Brand",
+    entityName: "Affiliated Company",
     redirectPath: "/dashboard/brands",
     entityId: brand?.id,
     revalidateAction: async () => {
@@ -61,12 +61,12 @@ export function BrandForm({ brand }: BrandFormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-8">
-      {isPending && <SubmittingLoader status={isEditing ? "Updating brand" : "Creating brand"} />}
+      {isPending && <SubmittingLoader status={isEditing ? "Updating affiliated company" : "Creating affiliated company"} />}
 
       <div className="bg-white rounded-md border border-slate-200 shadow-xs p-6 space-y-6">
         <div>
-          <h3 className="text-sm font-bold text-slate-900">Brand Information</h3>
-          <p className="text-xs text-slate-500 mt-1">Basic brand details.</p>
+          <h3 className="text-sm font-bold text-slate-900">Company Information</h3>
+          <p className="text-xs text-slate-500 mt-1">Basic company details.</p>
         </div>
 
         <FormField
@@ -74,15 +74,15 @@ export function BrandForm({ brand }: BrandFormProps) {
           name="name"
           value={values.name}
           onChange={(e) => setField("name", e.target.value)}
-          placeholder="Brand name"
+          placeholder="Company name"
           errors={errors.name}
         />
       </div>
 
       <div className="bg-white rounded-md border border-slate-200 shadow-xs p-6 space-y-6">
         <div>
-          <h3 className="text-sm font-bold text-slate-900">Brand Logo</h3>
-          <p className="text-xs text-slate-500 mt-1">Upload a brand logo image.</p>
+          <h3 className="text-sm font-bold text-slate-900">Company Logo</h3>
+          <p className="text-xs text-slate-500 mt-1">Upload a company logo image.</p>
         </div>
 
         <FileUpload
@@ -129,7 +129,7 @@ export function BrandForm({ brand }: BrandFormProps) {
       <div className="flex gap-4">
         <PrimaryButton
           type="submit"
-          text={isEditing ? "Update Brand" : "Create Brand"}
+          text={isEditing ? "Update Affiliated Company" : "Create Affiliated Company"}
           disabled={isPending}
         />
         <Button
