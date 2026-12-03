@@ -27,6 +27,7 @@ export function useCrud<T>({
         const raw = response?.data;
         if (Array.isArray(raw)) return raw;
         if (raw?.data && Array.isArray(raw.data)) return raw.data;
+        if (raw && typeof raw === "object") return raw;
         return [];
       },
     });
