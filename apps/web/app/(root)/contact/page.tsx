@@ -41,8 +41,8 @@ const ContactPage = async () => {
       {/* Hero */}
       <section className="relative overflow-hidden bg-primarymain pt-32 pb-16 sm:pt-40 sm:pb-20">
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-cyan-400/20 blur-3xl" />
-          <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-blue-300/10 blur-3xl" />
+          <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-secondarymain/20 blur-3xl" />
+          <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-secondarymain/10 blur-3xl" />
           <div
             className="absolute inset-0 opacity-[0.03]"
             style={{
@@ -78,7 +78,7 @@ const ContactPage = async () => {
           {/* Contact Form */}
           <div className="lg:col-span-3">
             <div className="bg-white border-slate-200 rounded-2xl p-4 md:p-6  border">
-              <h3 className="text-xl font-bold text-gray-900 mb-8">
+              <h3 className="text-xl font-bold text-textforeground mb-8">
                 Send us a Message
               </h3>
               <ContactForm />
