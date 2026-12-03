@@ -1,4 +1,4 @@
-import { pgTable, serial, varchar, timestamp, text, boolean, integer, uuid, index, pgEnum } from 'drizzle-orm/pg-core';
+import { pgTable, serial, varchar, timestamp, date, text, boolean, integer, uuid, index, pgEnum } from 'drizzle-orm/pg-core';
 import { relations } from 'drizzle-orm';
 
 export const userRoleEnum = pgEnum('user_role', ['super_admin', 'admin', 'manager', 'customer']);
@@ -411,4 +411,128 @@ export const brands = pgTable('brands', {
 }, (table) => ({
   sortOrderIdx: index('brands_sort_order_idx').on(table.sortOrder),
   isActiveIdx: index('brands_is_active_idx').on(table.isActive),
+}));
+
+// ─── Manpower / Recruitment ───
+export const jobRegionEnum = pgEnum('job_region', ['GULF', 'EUROPE', 'ASIA', 'OTHER']);
+export const jobTypeEnum = pgEnum('job_type', ['Full-time', 'Contract', 'Part-time']);
+export const jobGenderEnum = pgEnum('job_gender', ['Any', 'Male', 'Female']);
+export const jobStatusEnum = pgEnum('job_status', ['draft', 'active', 'expired', 'closed']);
+export const applicantStatusEnum = pgEnum('applicant_status', ['new', 'shortlisted', 'screening', 'medical', 'visa', 'deployed', 'rejected']);
+
+export const jobCountries = pgTable('job_countries', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  name: varchar('name', { length: 255 }).notNull(),
+  code: varchar('code', { length: 10 }),
+  flagEmoji: varchar('flag_emoji', { length: 16 }),
+  imageKey: varchar('image_key', { length: 500 }),
+  region: jobRegionEnum('region').default('OTHER').notNull(),
+  sortOrder: integer('sort_order').default(0).notNull(),
+  isActive: boolean('is_active').default(true).notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+}, (table) => ({
+  regionIdx: index('job_countries_region_idx').on(table.region),
+  sortOrderIdx: index('job_countries_sort_order_idx').on(table.sortOrder),
+}));
+
+export const jobCategories = pgTable('job_categories', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  name: varchar('name', { length: 255 }).notNull(),
+  icon: varchar('icon', { length: 100 }),
+  sortOrder: integer('sort_order').default(0).notNull(),
+  isActive: boolean('is_active').default(true).notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+}, (table) => ({
+  sortOrderIdx: index('job_categories_sort_order_idx').on(table.sortOrder),
+}));
+
+export const jobs = pgTable('jobs', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  title: varchar('title', { length: 500 }).notNull(),
+  slug: varchar('slug', { length: 500 }).notNull().unique(),
+  company: varchar('company', { length: 255 }).notNull(),
+  countryId: uuid('country_id').notNull().references(() => jobCountries.id, { onDelete: 'restrict' }),
+  categoryId: uuid('category_id').references(() => jobCategories.id, { onDelete: 'set null' }),
+  jobType: jobTypeEnum('job_type').default('Full-time').notNull(),
+  gender: jobGenderEnum('gender').default('Any').notNull(),
+  salaryAmount: integer('salary_amount'),
+  salaryCurrency: varchar('salary_currency', { length: 10 }).default('QAR').notNull(),
+  salaryPeriod: varchar('salary_period', { length: 20 }).default('month').notNull(),
+  vacancies: integer('vacancies').default(1).notNull(),
+  ltNumber: varchar('lt_number', { length: 100 }),
+  postedDate: date('posted_date'),
+  deadline: date('deadline'),
+  requirements: text('requirements'),
+  benefits: text('benefits').array(),
+  experience: varchar('experience', { length: 255 }),
+  education: varchar('education', { length: 255 }),
+  ageMin: integer('age_min'),
+  ageMax: integer('age_max'),
+  newspaperAdImage: varchar('newspaper_ad_image', { length: 500 }),
+  featured: boolean('featured').default(false).notNull(),
+  status: jobStatusEnum('status').default('draft').notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+}, (table) => ({
+  slugIdx: index('jobs_slug_idx').on(table.slug),
+  countryIdx: index('jobs_country_idx').on(table.countryId),
+  categoryIdx: index('jobs_category_idx').on(table.categoryId),
+  statusIdx: index('jobs_status_idx').on(table.status),
+  featuredIdx: index('jobs_featured_idx').on(table.featured),
+}));
+
+export const applicants = pgTable('applicants', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  jobId: uuid('job_id').references(() => jobs.id, { onDelete: 'set null' }),
+  fullName: varchar('full_name', { length: 255 }).notNull(),
+  phone: varchar('phone', { length: 50 }).notNull(),
+  email: varchar('email', { length: 255 }).notNull(),
+  dateOfBirth: date('date_of_birth'),
+  gender: varchar('gender', { length: 20 }),
+  maritalStatus: varchar('marital_status', { length: 20 }),
+  passportNumber: varchar('passport_number', { length: 50 }),
+  passportExpiry: date('passport_expiry'),
+  province: varchar('province', { length: 100 }),
+  district: varchar('district', { length: 100 }),
+  currentAddress: text('current_address'),
+  educationLevel: varchar('education_level', { length: 100 }),
+  heightCm: integer('height_cm'),
+  weightKg: integer('weight_kg'),
+  message: text('message'),
+  status: applicantStatusEnum('status').default('new').notNull(),
+  adminNotes: text('admin_notes'),
+  createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+}, (table) => ({
+  jobIdx: index('applicants_job_idx').on(table.jobId),
+  statusIdx: index('applicants_status_idx').on(table.status),
+}));
+
+export const jobCountriesRelations = relations(jobCountries, ({ many }) => ({
+  jobs: many(jobs),
+}));
+
+export const jobCategoriesRelations = relations(jobCategories, ({ many }) => ({
+  jobs: many(jobs),
+}));
+
+export const jobsRelations = relations(jobs, ({ one, many }) => ({
+  country: one(jobCountries, {
+    fields: [jobs.countryId],
+    references: [jobCountries.id],
+  }),
+  category: one(jobCategories, {
+    fields: [jobs.categoryId],
+    references: [jobCategories.id],
+  }),
+  applicants: many(applicants),
+}));
+
+export const applicantsRelations = relations(applicants, ({ one }) => ({
+  job: one(jobs, {
+    fields: [applicants.jobId],
+    references: [jobs.id],
+  }),
 }));

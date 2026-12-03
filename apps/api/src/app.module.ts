@@ -24,6 +24,10 @@ import { RedirectModule } from './modules/redirect/redirect.module';
 import { PermissionModule } from './modules/permission/permission.module';
 import { NavigationModule } from './modules/navigation/navigation.module';
 import { BrandModule } from './modules/brand/brand.module';
+import { JobCountryModule } from './modules/job-country/job-country.module';
+import { JobCategoryModule } from './modules/job-category/job-category.module';
+import { JobModule } from './modules/job/job.module';
+import { ApplicantModule } from './modules/applicant/applicant.module';
 import { PermissionGuard } from './guards/permission.guard';
 
 @Module({
@@ -49,6 +53,10 @@ import { PermissionGuard } from './guards/permission.guard';
     PermissionModule,
     NavigationModule,
     BrandModule,
+    JobCountryModule,
+    JobCategoryModule,
+    JobModule,
+    ApplicantModule,
   ],
   controllers: [AppController],
   providers: [

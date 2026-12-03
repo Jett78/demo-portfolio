@@ -173,6 +173,26 @@ async function seed() {
       { resource: 'navigation', action: 'read', key: 'navigation.read', description: 'View navigation items' },
       { resource: 'navigation', action: 'edit', key: 'navigation.edit', description: 'Edit navigation items' },
       
+
+      { resource: 'jobcountry', action: 'read', key: 'jobcountry.read', description: 'View job countries' },
+      { resource: 'jobcountry', action: 'create', key: 'jobcountry.create', description: 'Create new job countries' },
+      { resource: 'jobcountry', action: 'edit', key: 'jobcountry.edit', description: 'Edit existing job countries' },
+      { resource: 'jobcountry', action: 'delete', key: 'jobcountry.delete', description: 'Delete job countries' },
+
+      { resource: 'jobcategory', action: 'read', key: 'jobcategory.read', description: 'View job categories' },
+      { resource: 'jobcategory', action: 'create', key: 'jobcategory.create', description: 'Create new job categories' },
+      { resource: 'jobcategory', action: 'edit', key: 'jobcategory.edit', description: 'Edit existing job categories' },
+      { resource: 'jobcategory', action: 'delete', key: 'jobcategory.delete', description: 'Delete job categories' },
+
+      { resource: 'job', action: 'read', key: 'job.read', description: 'View jobs' },
+      { resource: 'job', action: 'create', key: 'job.create', description: 'Create new jobs' },
+      { resource: 'job', action: 'edit', key: 'job.edit', description: 'Edit existing jobs' },
+      { resource: 'job', action: 'delete', key: 'job.delete', description: 'Delete jobs' },
+
+      { resource: 'applicant', action: 'read', key: 'applicant.read', description: 'View applicants' },
+      { resource: 'applicant', action: 'create', key: 'applicant.create', description: 'Create new applicants' },
+      { resource: 'applicant', action: 'edit', key: 'applicant.edit', description: 'Edit existing applicants' },
+      { resource: 'applicant', action: 'delete', key: 'applicant.delete', description: 'Delete applicants' },
       { resource: 'dashboard', action: 'view_stats', key: 'dashboard.view_stats', description: 'View dashboard statistics' },
     ];
 
@@ -212,6 +232,10 @@ async function seed() {
         'domain.read', 'domain.create', 'domain.edit', 'domain.delete',
         'permission.read', 'permission.edit',
         'navigation.read', 'navigation.edit',
+        'jobcountry.read', 'jobcountry.create', 'jobcountry.edit', 'jobcountry.delete',
+        'jobcategory.read', 'jobcategory.create', 'jobcategory.edit', 'jobcategory.delete',
+        'job.read', 'job.create', 'job.edit', 'job.delete',
+        'applicant.read', 'applicant.create', 'applicant.edit', 'applicant.delete',
         'dashboard.view_stats',
       ]},
       { role: 'editor', permissions: [
@@ -222,6 +246,10 @@ async function seed() {
         'faq.read', 'faq.create', 'faq.edit', 'faq.delete',
         'brand.read', 'brand.create', 'brand.edit', 'brand.delete',
         'inquiry.read',
+        'jobcountry.read', 'jobcountry.create', 'jobcountry.edit', 'jobcountry.delete',
+        'jobcategory.read', 'jobcategory.create', 'jobcategory.edit', 'jobcategory.delete',
+        'job.read', 'job.create', 'job.edit', 'job.delete',
+        'applicant.read', 'applicant.edit',
         'dashboard.view_stats',
       ]},
       { role: 'manager', permissions: [
@@ -232,6 +260,10 @@ async function seed() {
         'faq.read',
         'brand.read',
         'inquiry.read',
+        'jobcountry.read',
+        'jobcategory.read',
+        'job.read',
+        'applicant.read',
         'dashboard.view_stats',
       ]},
     ];
