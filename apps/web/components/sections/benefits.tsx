@@ -29,8 +29,10 @@ const benefits = [
 
 export default function Benefits() {
   return (
-    <section className="bg-primarymain/5 py-24 sm:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="relative overflow-hidden bg-primarymain/5 py-24 sm:py-28">
+      {/* Soft radial tint so the band doesn't feel flat */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,color-mix(in_srgb,var(--color-primarymain)_9%,transparent),transparent)]" />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <span className="text-xs font-bold uppercase tracking-[0.2em] text-primarymain">
             The Benefits
@@ -52,14 +54,16 @@ export default function Benefits() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.12, duration: 0.45 }}
               viewport={{ once: true }}
-              className="relative overflow-hidden rounded-3xl bg-white p-8 shadow-xs ring-1 ring-gray-950/5 transition-all duration-300 hover:shadow-xs"
+              className="group relative overflow-hidden rounded-3xl bg-white p-8 shadow-xs ring-1 ring-gray-950/5 transition-all duration-300 hover:shadow-xs hover:ring-primarymain/25"
             >
-              <span className="pointer-events-none absolute -top-3 right-4 text-[88px] font-extrabold leading-none text-transparent [-webkit-text-stroke:1.5px_color-mix(in_srgb,var(--color-primarymain)_18%,transparent)]">
+              {/* Top gradient accent */}
+              <div className="absolute inset-x-0 top-0 h-1.5 bg-linear-to-r from-primarymain to-secondarymain" />
+              <span className="pointer-events-none absolute -top-2 right-4 text-[96px] font-extrabold leading-none text-primarymain/10">
                 {benefit.number}
               </span>
               <div className="relative">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primarymain/10">
-                  <benefit.icon className="h-6 w-6 text-primarymain" />
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-linear-to-br from-primarymain to-secondarymain shadow-xs transition-transform duration-300 group-hover:scale-105">
+                  <benefit.icon className="h-6 w-6 text-white" />
                 </div>
                 <h3 className="mt-6 text-lg font-bold text-textforeground">
                   {benefit.title}
@@ -67,6 +71,7 @@ export default function Benefits() {
                 <p className="mt-3 text-sm leading-relaxed text-gray-600">
                   {benefit.description}
                 </p>
+                <div className="mt-6 h-1 w-10 rounded-full bg-linear-to-r from-primarymain to-secondarymain" />
               </div>
             </motion.div>
           ))}
