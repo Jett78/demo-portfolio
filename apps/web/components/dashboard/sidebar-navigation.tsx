@@ -24,6 +24,8 @@ import {
   ArrowRightLeft,
   Shield,
   Menu,
+  LayoutGrid,
+  UserCheck,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { signOut } from "@/lib/auth-client";
@@ -72,6 +74,17 @@ const navigation: NavItem[] = [
       { name: "Services", href: "/dashboard/services", icon: Briefcase, permission: "service.read" },
       { name: "FAQs", href: "/dashboard/faqs", icon: HelpCircle, permission: "faq.read" },
       { name: "Brands", href: "/dashboard/brands", icon: Star, permission: "brand.read" },
+    ],
+  },
+  {
+    name: "Recruitment",
+    icon: Briefcase,
+    permissions: ["job.read", "jobcountry.read", "jobcategory.read", "applicant.read"],
+    children: [
+      { name: "Jobs", href: "/dashboard/jobs", icon: Briefcase, permission: "job.read" },
+      { name: "Countries", href: "/dashboard/countries", icon: Globe, permission: "jobcountry.read" },
+      { name: "Categories", href: "/dashboard/categories", icon: LayoutGrid, permission: "jobcategory.read" },
+      { name: "Applicants", href: "/dashboard/applicants", icon: UserCheck, permission: "applicant.read" },
     ],
   },
   { name: "Navigation", href: "/dashboard/navigation", icon: Menu, permission: "navigation.read" },
