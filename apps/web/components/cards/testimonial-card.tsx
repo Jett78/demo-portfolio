@@ -12,12 +12,12 @@ function getInitials(name: string): string {
 }
 
 const avatarColors = [
-  "from-violet-500 to-indigo-600",
+  "from-blue-600 to-cyan-500",
   "from-cyan-500 to-blue-600",
-  "from-emerald-500 to-teal-600",
-  "from-amber-500 to-orange-600",
-  "from-rose-500 to-pink-600",
-  "from-fuchsia-500 to-purple-600",
+  "from-blue-700 to-blue-500",
+  "from-sky-500 to-cyan-400",
+  "from-blue-500 to-cyan-600",
+  "from-cyan-600 to-blue-600",
 ];
 
 function getAvatarColor(name: string): string {

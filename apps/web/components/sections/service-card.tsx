@@ -42,8 +42,8 @@ export function ServiceCard({ service, index }: ServiceCardProps) {
             {isFeatured && (
               <div className="absolute top-4 left-4">
                 <div className="flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 shadow-lg backdrop-blur-sm">
-                  <Sparkles className="h-3.5 w-3.5 text-indigo-600" />
-                  <span className="text-xs font-semibold text-indigo-600">Featured</span>
+                  <Sparkles className="h-3.5 w-3.5 text-blue-600" />
+                  <span className="text-xs font-semibold text-blue-600">Featured</span>
                 </div>
               </div>
             )}
@@ -56,12 +56,12 @@ export function ServiceCard({ service, index }: ServiceCardProps) {
                       <span className="text-xs text-slate-400 line-through">
                         {formatPrice(service.price)}
                       </span>
-                      <span className="text-sm font-bold text-indigo-600">
+                      <span className="text-sm font-bold text-blue-600">
                         {formatPrice(service.offerPrice)}
                       </span>
                     </div>
                   ) : (
-                    <span className="text-sm font-bold text-indigo-600">
+                    <span className="text-sm font-bold text-blue-600">
                       {formatPrice(service.price)}
                     </span>
                   )}
@@ -112,13 +112,13 @@ export function ServiceCard({ service, index }: ServiceCardProps) {
           <div className="p-6 sm:p-8">
             <div className="flex items-start justify-between gap-4">
               <h3
-                className={`font-bold text-slate-900 transition-colors group-hover:text-indigo-600 ${
+                className={`font-bold text-slate-900 transition-colors group-hover:text-blue-600 ${
                   isFeatured ? "text-2xl sm:text-3xl" : "text-xl"
                 }`}
               >
                 {service.name}
               </h3>
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 transition-all duration-300 group-hover:border-indigo-600 group-hover:bg-indigo-600">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 transition-all duration-300 group-hover:border-blue-600 group-hover:bg-blue-600">
                 <ArrowUpRight className="h-4 w-4 text-slate-400 transition-colors group-hover:text-white" />
               </div>
             </div>
@@ -151,12 +151,12 @@ export function ServiceCard({ service, index }: ServiceCardProps) {
                     <span className="text-sm text-slate-400 line-through">
                       {formatPrice(service.price)}
                     </span>
-                    <span className="text-2xl font-extrabold text-indigo-600">
+                    <span className="text-2xl font-extrabold text-blue-600">
                       {formatPrice(service.offerPrice)}
                     </span>
                   </div>
                 ) : (
-                  <span className="text-2xl font-extrabold text-indigo-600">
+                  <span className="text-2xl font-extrabold text-blue-600">
                     {formatPrice(service.price)}
                   </span>
                 )}

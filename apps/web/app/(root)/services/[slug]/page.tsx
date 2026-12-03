@@ -58,8 +58,8 @@ export default async function ServiceDetailPage({ params }: PageProps) {
       <div className="relative bg-primarymain pt-24 pb-16 sm:pt-32 sm:pb-24">
         {/* Background */}
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-indigo-600/20 blur-3xl" />
-          <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-emerald-600/10 blur-3xl" />
+          <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-blue-600/20 blur-3xl" />
+          <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-blue-300/10 blur-3xl" />
           <div
             className="absolute inset-0 opacity-[0.03]"
             style={{
@@ -94,7 +94,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 backdrop-blur-sm">
-              <Sparkles className="h-4 w-4 text-indigo-400" />
+              <Sparkles className="h-4 w-4 text-blue-400" />
               <span className="text-sm font-medium text-white/90">
                 Our Service
               </span>
@@ -158,7 +158,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                   <h2 className="text-xl font-bold text-slate-900 mb-2">
                     Gallery
                   </h2>
-                  <div className="h-1 w-12 rounded-full bg-indigo-600 mb-6" />
+                  <div className="h-1 w-12 rounded-full bg-blue-600 mb-6" />
                   <div className="grid grid-cols-2 gap-4">
                     {service.gallery.map((image, i) => (
                       <div
@@ -183,7 +183,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                   <h2 className="text-xl font-bold text-slate-900 mb-2">
                     About this service
                   </h2>
-                  <div className="h-1 w-12 rounded-full bg-indigo-600 mb-6" />
+                  <div className="h-1 w-12 rounded-full bg-blue-600 mb-6" />
                   <div className="prose prose-slate max-w-none">
                     <p className="text-base leading-relaxed text-slate-600 whitespace-pre-line">
                       {service.description}
@@ -231,7 +231,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                   </p>
                   <Link
                     href="/contact"
-                    className="flex w-full items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-6 py-4 text-sm font-semibold text-white transition-all hover:bg-indigo-700 hover:shadow-lg hover:shadow-indigo-600/25"
+                    className="flex w-full items-center justify-center gap-2 rounded-2xl bg-blue-600 px-6 py-4 text-sm font-semibold text-white transition-all hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-600/25"
                   >
                     <MessageSquare className="h-4 w-4" />
                     Get in Touch
@@ -255,7 +255,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                       )}
                       <div className="pt-4 border-t border-slate-100">
                         <div className="text-sm text-slate-500 mb-1">Starting from</div>
-                        <div className="text-2xl font-extrabold text-indigo-600">
+                        <div className="text-2xl font-extrabold text-blue-600">
                           {formatPrice(service.offerPrice || service.price)}
                         </div>
                       </div>
@@ -275,7 +275,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                 </h2>
                 <Link
                   href="/services"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-indigo-600 hover:text-indigo-700"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700"
                 >
                   View All
                   <ArrowRight className="h-4 w-4" />
@@ -300,7 +300,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                       </div>
                     )}
                     <div className="p-6">
-                      <h3 className="text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
+                      <h3 className="text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
                         {related.name}
                       </h3>
                       {related.shortDescription && (
@@ -308,7 +308,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                           {related.shortDescription}
                         </p>
                       )}
-                      <div className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-indigo-600">
+                      <div className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-blue-600">
                         View Details
                         <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </div>

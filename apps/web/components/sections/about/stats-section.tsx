@@ -3,16 +3,16 @@
 import { motion } from "framer-motion";
 
 const stats = [
-  { value: "100K+", label: "Developers" },
-  { value: "5K+", label: "GitHub Stars" },
-  { value: "50+", label: "Plugins" },
-  { value: "<50ms", label: "Cold Start" },
+  { value: "15+", label: "Years of Experience" },
+  { value: "36,000+", label: "Workers Deployed" },
+  { value: "300+", label: "Employers Served" },
+  { value: "25+", label: "Active Countries" },
 ];
 
 export default function StatsSection() {
   return (
     <section className="relative overflow-hidden bg-primarymain py-20">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(120,119,198,0.15),transparent)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(34,211,238,0.18),transparent)]" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative">
         <div className="grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-4">
           {stats.map((stat, i) => (

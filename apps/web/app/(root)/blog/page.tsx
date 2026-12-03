@@ -24,10 +24,10 @@ export default async function BlogPage() {
   return (
     <div className="min-h-screen bg-background">
       {/* Hero */}
-      <section className="relative overflow-hidden bg-primarymain pt-24 pb-16 sm:pt-32 sm:pb-24">
+      <section className="relative overflow-hidden bg-primarymain pt-32 pb-16 sm:pt-40 sm:pb-20">
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-indigo-600/20 blur-3xl" />
-          <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-emerald-600/10 blur-3xl" />
+          <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-cyan-400/20 blur-3xl" />
+          <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-blue-300/10 blur-3xl" />
           <div
             className="absolute inset-0 opacity-[0.03]"
             style={{
@@ -45,12 +45,13 @@ export default async function BlogPage() {
             </span>
 
             <h1 className="mt-6 text-4xl font-bold tracking-tight text-white sm:text-5xl">
-              Ideas, insights,
-              <span className="block text-white/80">and inspiration.</span>
+              Guides, insights,
+              <span className="block text-white/80">and safe-migration tips.</span>
             </h1>
 
-            <p className="mt-6 text-lg leading-8 text-foreground">
-              Thoughts on development, design, and building products that matter.
+            <p className="mt-6 text-lg leading-8 text-white/75">
+              Practical guidance on foreign employment — documents, costs,
+              destination countries and how to protect yourself from fraud.
             </p>
           </div>
         </div>

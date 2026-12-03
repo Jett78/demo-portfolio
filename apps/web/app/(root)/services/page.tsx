@@ -26,10 +26,10 @@ export default async function ServicesPage() {
   return (
     <section className="relative overflow-hidden">
       {/* Hero */}
-      <div className="relative bg-primarymain pt-24 pb-16 sm:pt-32 sm:pb-24">
+      <div className="relative bg-primarymain pt-32 pb-16 sm:pt-40 sm:pb-20">
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-indigo-600/20 blur-3xl" />
-          <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-emerald-600/10 blur-3xl" />
+          <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-cyan-400/20 blur-3xl" />
+          <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-blue-300/10 blur-3xl" />
           <div
             className="absolute inset-0 opacity-[0.03]"
             style={{
@@ -49,13 +49,14 @@ export default async function ServicesPage() {
             <h1 className="mt-6 text-4xl font-bold tracking-tight text-white sm:text-5xl">
               Services built for{" "}
               <span className="text-white/80">
-                growth
+                safe migration
               </span>
             </h1>
 
-            <p className="mt-6 text-lg leading-8 text-foreground">
-              Professional solutions crafted to elevate your digital presence
-              and drive measurable business results.
+            <p className="mt-6 text-lg leading-8 text-white/75">
+              Overseas recruitment, training & orientation and travel
+              management — complete support for workers and employers, from
+              first application to final deployment.
             </p>
           </div>
         </div>

@@ -1,51 +1,52 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Layers, Lock, Database, Zap, Code2, Globe } from "lucide-react";
+import {
+  ShieldCheck,
+  Globe2,
+  FileCheck2,
+  GraduationCap,
+  ReceiptText,
+  HeartHandshake,
+} from "lucide-react";
 import PageHeader from "@/components/ui/page-header";
 
 const features = [
   {
-    icon: Layers,
-    title: "Monorepo Architecture",
+    icon: ShieldCheck,
+    title: "Licensed & Compliant",
     description:
-      "Turborepo-powered workspace with shared packages. Write once, use everywhere — types, utilities, UI components.",
-    color: "from-violet-500 to-purple-600",
+      "A government-licensed agency working only with DoFE-approved demands and genuine LT numbers.",
   },
   {
-    icon: Lock,
-    title: "Authentication",
+    icon: Globe2,
+    title: "Global Employer Network",
     description:
-      "Secure, session-based auth with Better Auth. Social logins, email verification, and role-based access built in.",
-    color: "from-emerald-500 to-teal-600",
+      "Trusted employer partners across the Gulf, Europe and Asia, built over years of reliable placements.",
   },
   {
-    icon: Database,
-    title: "Database Layer",
+    icon: FileCheck2,
+    title: "End-to-End Processing",
     description:
-      "Prisma ORM with PostgreSQL. Type-safe queries, automated migrations, and seed scripts ready to go.",
-    color: "from-blue-500 to-cyan-600",
+      "Documentation, medical, visa, labour permit and travel — every step handled by our own team.",
   },
   {
-    icon: Zap,
-    title: "API Backend",
+    icon: GraduationCap,
+    title: "Training & Orientation",
     description:
-      "NestJS REST API with modular architecture. Guards, interceptors, DTOs, and Swagger docs out of the box.",
-    color: "from-amber-500 to-orange-600",
+      "Free pre-departure orientation plus language and skills guidance so workers arrive prepared.",
   },
   {
-    icon: Code2,
-    title: "Full Type Safety",
+    icon: ReceiptText,
+    title: "Transparent Pricing",
     description:
-      "TypeScript end-to-end with shared types between client and server. Catch bugs before they happen.",
-    color: "from-rose-500 to-pink-600",
+      "Government-approved costs, shared in writing before you commit. No hidden fees, ever.",
   },
   {
-    icon: Globe,
-    title: "SEO & Performance",
+    icon: HeartHandshake,
+    title: "Post-Deployment Support",
     description:
-      "Metadata API, Open Graph, sitemaps, structured data. Core Web Vitals optimized from day one.",
-    color: "from-sky-500 to-blue-600",
+      "We stay in touch with workers and employers after placement to resolve issues quickly and fairly.",
   },
 ];
 
@@ -60,9 +61,9 @@ export default function FeaturesSection() {
           viewport={{ once: true }}
         >
           <PageHeader
-            subtitle="Features"
-            title="Everything you need. Nothing you don't."
-            desc="Batteries-included without the bloat. Every tool is chosen for a reason, and every default is intentional."
+            subtitle="What We Do"
+            title="Everything you need. Nothing hidden."
+            desc="A complete foreign-employment service — ethical, compliant and built around the welfare of every worker we send."
           />
         </motion.div>
 
@@ -75,9 +76,9 @@ export default function FeaturesSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.08, duration: 0.4 }}
                 viewport={{ once: true }}
-                className="group relative rounded-2xl bg-white p-8 shadow-sm ring-1 ring-gray-900/5 transition-all hover:shadow-lg hover:shadow-gray-200/50 hover:-translate-y-0.5"
+                className="group relative rounded-2xl bg-white p-8 shadow-sm ring-1 ring-gray-900/5 transition-all hover:shadow-lg hover:shadow-blue-100/60 hover:-translate-y-0.5"
               >
-                <div className={`mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br ${feature.color} text-white shadow-lg shadow-gray-200`}>
+                <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 text-white shadow-lg shadow-blue-200">
                   <feature.icon className="h-5 w-5" />
                 </div>
                 <h3 className="text-base font-semibold text-gray-900">{feature.title}</h3>
