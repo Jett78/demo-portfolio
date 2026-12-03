@@ -16,12 +16,12 @@ export default function StorySection() {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <span className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-700 ring-1 ring-inset ring-blue-600/20">
+            <span className="inline-flex items-center gap-2 rounded-full bg-primarymain/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-primarymain ring-1 ring-inset ring-primarymain/20">
               <Landmark className="h-3.5 w-3.5" />
               Our Story
             </span>
 
-            <h2 className="mt-8 text-4xl font-extrabold text-gray-900 sm:text-5xl">
+            <h2 className="mt-8 text-4xl font-extrabold text-textforeground sm:text-5xl">
               Connecting Nepali talent
               <span className="block text-primarymain">with the world.</span>
             </h2>
@@ -46,7 +46,7 @@ export default function StorySection() {
             </div>
 
             <div className="mt-10 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-2xl bg-blue-50/70 p-5 ring-1 ring-inset ring-blue-600/10">
+              <div className="rounded-2xl bg-primarymain/5 p-5 ring-1 ring-inset ring-primarymain/10">
                 <h3 className="text-sm font-bold uppercase tracking-wider text-primarymain">
                   Our Mission
                 </h3>
@@ -56,7 +56,7 @@ export default function StorySection() {
                   transparency and worker welfare.
                 </p>
               </div>
-              <div className="rounded-2xl bg-blue-50/70 p-5 ring-1 ring-inset ring-blue-600/10">
+              <div className="rounded-2xl bg-primarymain/5 p-5 ring-1 ring-inset ring-primarymain/10">
                 <h3 className="text-sm font-bold uppercase tracking-wider text-primarymain">
                   Our Vision
                 </h3>
@@ -70,7 +70,7 @@ export default function StorySection() {
             <div className="mt-10 flex items-center gap-6">
               <Link
                 href="/jobs"
-                className="group inline-flex items-center gap-2 text-sm font-semibold text-gray-900 transition-colors hover:text-primarymain"
+                className="group inline-flex items-center gap-2 text-sm font-semibold text-textforeground transition-colors hover:text-primarymain"
               >
                 Browse current openings
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -93,7 +93,7 @@ export default function StorySection() {
                 className="object-cover"
               />
             </div>
-            <div className="absolute -bottom-6 -left-4 flex items-center gap-4 rounded-2xl bg-linear-to-br from-blue-600 to-cyan-500 px-6 py-5 shadow-2xl shadow-blue-500/30 sm:-left-6">
+            <div className="absolute -bottom-6 -left-4 flex items-center gap-4 rounded-2xl bg-linear-to-br from-primarymain to-secondarymain px-6 py-5 shadow-2xl shadow-primarymain/30 sm:-left-6">
               <span className="text-3xl font-extrabold text-white">15+</span>
               <span className="text-xs font-medium uppercase tracking-wide text-white/85">
                 Years Experience
@@ -101,7 +101,7 @@ export default function StorySection() {
                 Working
               </span>
             </div>
-            <div className="absolute -bottom-4 -right-4 -z-10 h-32 w-32 rounded-2xl bg-blue-500/10 ring-1 ring-blue-500/20" />
+            <div className="absolute -bottom-4 -right-4 -z-10 h-32 w-32 rounded-2xl bg-primarymain/10 ring-1 ring-primarymain/20" />
           </motion.div>
         </div>
       </div>

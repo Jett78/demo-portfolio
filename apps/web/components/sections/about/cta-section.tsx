@@ -33,7 +33,7 @@ export default function CTASection() {
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Link
                 href="/jobs"
-                className="group inline-flex items-center gap-2 rounded-full bg-linear-to-r from-blue-600 to-cyan-500 px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-500/25 transition-all hover:shadow-xl hover:-translate-y-0.5"
+                className="group inline-flex items-center gap-2 rounded-full bg-linear-to-r from-primarymain to-secondarymain px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-primarymain/25 transition-all hover:shadow-xl hover:-translate-y-0.5"
               >
                 Browse Jobs
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
