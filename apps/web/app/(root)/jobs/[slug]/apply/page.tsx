@@ -56,7 +56,7 @@ export default async function ApplyPage({ params }: ApplyPageProps) {
 
         {/* Job summary header */}
         <div className="mt-6 rounded-3xl bg-slate-950 p-7 sm:p-9">
-          <span className="inline-flex items-center rounded-full bg-white/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-cyan-300">
+          <span className="inline-flex items-center rounded-full bg-white/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-secondarymain">
             You are applying for
           </span>
           <h1 className="mt-4 text-2xl font-extrabold text-white sm:text-3xl">
@@ -64,17 +64,17 @@ export default async function ApplyPage({ params }: ApplyPageProps) {
           </h1>
           <p className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-white/70">
             <span className="inline-flex items-center gap-1.5">
-              <Building2 className="h-4 w-4 text-cyan-400" />
+              <Building2 className="h-4 w-4 text-secondarymain" />
               {job.company}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <MapPin className="h-4 w-4 text-cyan-400" />
+              <MapPin className="h-4 w-4 text-secondarymain" />
               {job.country?.flagEmoji ? `${job.country.flagEmoji} ` : ""}
               {job.country?.name || "—"}
             </span>
             {salary && (
               <span className="inline-flex items-center gap-1.5">
-                <Wallet className="h-4 w-4 text-cyan-400" />
+                <Wallet className="h-4 w-4 text-secondarymain" />
                 {salary}
               </span>
             )}
@@ -83,7 +83,7 @@ export default async function ApplyPage({ params }: ApplyPageProps) {
         </div>
 
         <div className="mt-8 rounded-3xl border border-gray-200 bg-white p-6 sm:p-9">
-          <h2 className="text-xl font-bold text-gray-900">Application form</h2>
+          <h2 className="text-xl font-bold text-textforeground">Application form</h2>
           <p className="mt-2 text-sm leading-relaxed text-gray-500">
             Fill in your details carefully — our team will contact you on the
             phone number you provide if you are shortlisted.

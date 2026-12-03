@@ -76,8 +76,8 @@ export default async function JobsPage({ searchParams }: JobsPageProps) {
       {/* Hero */}
       <section className="relative overflow-hidden bg-primarymain pt-32 pb-16 sm:pt-40 sm:pb-20">
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-cyan-400/20 blur-3xl" />
-          <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-blue-300/10 blur-3xl" />
+          <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-secondarymain/20 blur-3xl" />
+          <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-secondarymain/10 blur-3xl" />
           <div
             className="absolute inset-0 opacity-[0.03]"
             style={{
@@ -138,7 +138,7 @@ export default async function JobsPage({ searchParams }: JobsPageProps) {
                   {page > 1 && (
                     <Link
                       href={pageHref(page - 1)}
-                      className="inline-flex items-center gap-1 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:border-blue-600 hover:text-primarymain"
+                      className="inline-flex items-center gap-1 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:border-primarymain hover:text-primarymain"
                     >
                       <ChevronLeft className="h-4 w-4" />
                       Previous
@@ -151,8 +151,8 @@ export default async function JobsPage({ searchParams }: JobsPageProps) {
                         href={pageHref(p)}
                         className={
                           p === page
-                            ? "inline-flex h-10 w-10 items-center justify-center rounded-full bg-linear-to-r from-blue-600 to-cyan-500 text-sm font-semibold text-white"
-                            : "inline-flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-white text-sm font-medium text-gray-700 transition-colors hover:border-blue-600 hover:text-primarymain"
+                            ? "inline-flex h-10 w-10 items-center justify-center rounded-full bg-linear-to-r from-primarymain to-secondarymain text-sm font-semibold text-white"
+                            : "inline-flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-white text-sm font-medium text-gray-700 transition-colors hover:border-primarymain hover:text-primarymain"
                         }
                       >
                         {p}
@@ -162,7 +162,7 @@ export default async function JobsPage({ searchParams }: JobsPageProps) {
                   {page < totalPages && (
                     <Link
                       href={pageHref(page + 1)}
-                      className="inline-flex items-center gap-1 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:border-blue-600 hover:text-primarymain"
+                      className="inline-flex items-center gap-1 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:border-primarymain hover:text-primarymain"
                     >
                       Next
                       <ChevronRight className="h-4 w-4" />
@@ -191,7 +191,7 @@ export default async function JobsPage({ searchParams }: JobsPageProps) {
             <div className="flex shrink-0 flex-wrap gap-3">
               <Link
                 href="/apply"
-                className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-blue-600 to-cyan-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/25 transition-all duration-300 hover:shadow-xl hover:scale-[1.03]"
+                className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-primarymain to-secondarymain px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primarymain/25 transition-all duration-300 hover:shadow-xl hover:scale-[1.03]"
               >
                 <FileUp className="h-4 w-4" />
                 General Apply
