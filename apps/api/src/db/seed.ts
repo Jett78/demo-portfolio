@@ -67,7 +67,7 @@ async function seed() {
         .insert(schema.companyProfiles)
         .values({
           companyName: 'Boiler Plate',
-          companyDescription: 'Nextjs turbo Repo Boiler Plate',
+          companyDescription: 'Government-licensed foreign employment agency in Nepal, connecting skilled and semi-skilled Nepali workers with verified employers across the Gulf, Europe and Asia.',
           address: 'Kathmandu, Nepal',
           phoneNumber: '+977-9800000000',
           email: 'info@nepaltech.com',
@@ -297,6 +297,566 @@ async function seed() {
       console.log('✓ Navigation items seeded successfully!');
     } else {
       console.log('Navigation items already exist, skipping.');
+    }
+
+    console.log('\n--- Seeding Demo Job Countries ---');
+    const jobCountriesData = [
+      { name: 'Qatar', code: 'QA', flagEmoji: '🇶🇦', region: 'GULF' as const, sortOrder: 1, isActive: true },
+      { name: 'United Arab Emirates', code: 'AE', flagEmoji: '🇦🇪', region: 'GULF' as const, sortOrder: 2, isActive: true },
+      { name: 'Saudi Arabia', code: 'SA', flagEmoji: '🇸🇦', region: 'GULF' as const, sortOrder: 3, isActive: true },
+      { name: 'Kuwait', code: 'KW', flagEmoji: '🇰🇼', region: 'GULF' as const, sortOrder: 4, isActive: true },
+      { name: 'Bahrain', code: 'BH', flagEmoji: '🇧🇭', region: 'GULF' as const, sortOrder: 5, isActive: true },
+      { name: 'Oman', code: 'OM', flagEmoji: '🇴🇲', region: 'GULF' as const, sortOrder: 6, isActive: true },
+      { name: 'Malaysia', code: 'MY', flagEmoji: '🇲🇾', region: 'ASIA' as const, sortOrder: 7, isActive: true },
+      { name: 'Japan', code: 'JP', flagEmoji: '🇯🇵', region: 'ASIA' as const, sortOrder: 8, isActive: true },
+      { name: 'Romania', code: 'RO', flagEmoji: '🇷🇴', region: 'EUROPE' as const, sortOrder: 9, isActive: true },
+      { name: 'Croatia', code: 'HR', flagEmoji: '🇭🇷', region: 'EUROPE' as const, sortOrder: 10, isActive: true },
+      { name: 'Poland', code: 'PL', flagEmoji: '🇵🇱', region: 'EUROPE' as const, sortOrder: 11, isActive: true },
+    ];
+
+    const countryIdByName = new Map<string, string>();
+    for (const country of jobCountriesData) {
+      const existing = await db
+        .select()
+        .from(schema.jobCountries)
+        .where(eq(schema.jobCountries.name, country.name))
+        .limit(1);
+
+      if (existing.length === 0) {
+        const [created] = await db
+          .insert(schema.jobCountries)
+          .values(country)
+          .returning();
+        countryIdByName.set(country.name, created.id);
+        console.log(`✓ Created job country: ${country.name}`);
+      } else {
+        countryIdByName.set(country.name, existing[0].id);
+      }
+    }
+
+    console.log('\n--- Seeding Demo Job Categories ---');
+    const jobCategoriesData = [
+      { name: 'Hospitality', icon: 'UtensilsCrossed', sortOrder: 1, isActive: true },
+      { name: 'Construction', icon: 'HardHat', sortOrder: 2, isActive: true },
+      { name: 'Healthcare', icon: 'HeartPulse', sortOrder: 3, isActive: true },
+      { name: 'Security', icon: 'ShieldCheck', sortOrder: 4, isActive: true },
+      { name: 'Driving', icon: 'Car', sortOrder: 5, isActive: true },
+      { name: 'Manufacturing', icon: 'Factory', sortOrder: 6, isActive: true },
+      { name: 'Factory Worker', icon: 'Package', sortOrder: 7, isActive: true },
+      { name: 'Domestic Worker', icon: 'Home', sortOrder: 8, isActive: true },
+    ];
+
+    const categoryIdByName = new Map<string, string>();
+    for (const category of jobCategoriesData) {
+      const existing = await db
+        .select()
+        .from(schema.jobCategories)
+        .where(eq(schema.jobCategories.name, category.name))
+        .limit(1);
+
+      if (existing.length === 0) {
+        const [created] = await db
+          .insert(schema.jobCategories)
+          .values(category)
+          .returning();
+        categoryIdByName.set(category.name, created.id);
+        console.log(`✓ Created job category: ${category.name}`);
+      } else {
+        categoryIdByName.set(category.name, existing[0].id);
+      }
+    }
+
+    console.log('\n--- Seeding Demo Jobs ---');
+    const toDateString = (date: Date) => date.toISOString().slice(0, 10);
+    const daysFromNow = (days: number) => {
+      const date = new Date();
+      date.setDate(date.getDate() + days);
+      return toDateString(date);
+    };
+
+    const jobsData = [
+      {
+        title: 'Waiter',
+        slug: 'waiter-qatar',
+        company: 'Doha Grand Hotel',
+        countryName: 'Qatar',
+        categoryName: 'Hospitality',
+        jobType: 'Full-time' as const,
+        gender: 'Any' as const,
+        salaryAmount: 1200,
+        salaryCurrency: 'QAR',
+        salaryPeriod: 'month',
+        vacancies: 20,
+        ltNumber: '349001',
+        postedDate: daysFromNow(-2),
+        deadline: daysFromNow(32),
+        requirements: 'Minimum 1 year of experience in hotel or restaurant service. Basic English communication is required; Arabic or Hindi is a plus. Must be well-groomed and customer-friendly.',
+        benefits: ['Food', 'Accommodation', 'Transportation', 'Medical Insurance', 'Overtime'],
+        experience: '1+ year in hotel/restaurant service',
+        education: 'SEE or above',
+        ageMin: 21,
+        ageMax: 35,
+        featured: true,
+        status: 'active' as const,
+      },
+      {
+        title: 'Light Vehicle Driver',
+        slug: 'light-vehicle-driver-uae',
+        company: 'Dubai Logistics LLC',
+        countryName: 'United Arab Emirates',
+        categoryName: 'Driving',
+        jobType: 'Full-time' as const,
+        gender: 'Male' as const,
+        salaryAmount: 1800,
+        salaryCurrency: 'AED',
+        salaryPeriod: 'month',
+        vacancies: 15,
+        ltNumber: '349002',
+        postedDate: daysFromNow(-3),
+        deadline: daysFromNow(28),
+        requirements: 'Valid Nepali or GCC light vehicle driving licence with at least 2 years of driving experience. Knowledge of UAE roads and delivery routes is preferred.',
+        benefits: ['Accommodation', 'Transportation', 'Medical Insurance', 'Overtime'],
+        experience: '2+ years of driving experience',
+        education: 'Basic literacy',
+        ageMin: 23,
+        ageMax: 40,
+        featured: true,
+        status: 'active' as const,
+      },
+      {
+        title: 'Construction Worker',
+        slug: 'construction-worker-saudi-arabia',
+        company: 'Riyadh Build Contracting Co.',
+        countryName: 'Saudi Arabia',
+        categoryName: 'Construction',
+        jobType: 'Full-time' as const,
+        gender: 'Male' as const,
+        salaryAmount: 1000,
+        salaryCurrency: 'SAR',
+        salaryPeriod: 'month',
+        vacancies: 50,
+        ltNumber: '349003',
+        postedDate: daysFromNow(-1),
+        deadline: daysFromNow(40),
+        requirements: 'Physically fit and able to work outdoors in construction sites. Previous construction experience is preferred but fresh candidates may also apply.',
+        benefits: ['Food', 'Accommodation', 'Transportation', 'Medical Insurance', 'Overtime'],
+        experience: 'Experience preferred, freshers accepted',
+        education: 'Basic literacy',
+        ageMin: 20,
+        ageMax: 38,
+        featured: true,
+        status: 'active' as const,
+      },
+      {
+        title: 'Factory Worker',
+        slug: 'factory-worker-malaysia',
+        company: 'Penang Electronics Sdn. Bhd.',
+        countryName: 'Malaysia',
+        categoryName: 'Factory Worker',
+        jobType: 'Full-time' as const,
+        gender: 'Any' as const,
+        salaryAmount: 1500,
+        salaryCurrency: 'MYR',
+        salaryPeriod: 'month',
+        vacancies: 40,
+        ltNumber: '349004',
+        postedDate: daysFromNow(-4),
+        deadline: daysFromNow(25),
+        requirements: 'Able to stand for long hours and work in shifts in an electronics factory. Good eyesight and basic English understanding required.',
+        benefits: ['Accommodation', 'Transportation', 'Medical Insurance', 'Overtime'],
+        experience: 'No experience required',
+        education: 'SEE or above',
+        ageMin: 18,
+        ageMax: 35,
+        featured: true,
+        status: 'active' as const,
+      },
+      {
+        title: 'Security Guard',
+        slug: 'security-guard-kuwait',
+        company: 'Kuwait Shield Security Services',
+        countryName: 'Kuwait',
+        categoryName: 'Security',
+        jobType: 'Full-time' as const,
+        gender: 'Male' as const,
+        salaryAmount: 120,
+        salaryCurrency: 'KWD',
+        salaryPeriod: 'month',
+        vacancies: 25,
+        ltNumber: '349005',
+        postedDate: daysFromNow(-2),
+        deadline: daysFromNow(35),
+        requirements: 'Minimum height 5 ft 6 in with a well-built physique. Ex-army, ex-police or prior security experience is preferred. Must be alert and disciplined.',
+        benefits: ['Food', 'Accommodation', 'Transportation', 'Medical Insurance'],
+        experience: 'Security/army/police background preferred',
+        education: 'SEE or above',
+        ageMin: 22,
+        ageMax: 40,
+        featured: true,
+        status: 'active' as const,
+      },
+      {
+        title: 'Warehouse Helper',
+        slug: 'warehouse-helper-uae',
+        company: 'Sharjah Industrial Group',
+        countryName: 'United Arab Emirates',
+        categoryName: 'Manufacturing',
+        jobType: 'Full-time' as const,
+        gender: 'Male' as const,
+        salaryAmount: 1200,
+        salaryCurrency: 'AED',
+        salaryPeriod: 'month',
+        vacancies: 30,
+        ltNumber: '349006',
+        postedDate: daysFromNow(-5),
+        deadline: daysFromNow(30),
+        requirements: 'Physically fit for loading, unloading, packing and inventory support work. Able to work in a team and follow supervisor instructions.',
+        benefits: ['Accommodation', 'Transportation', 'Medical Insurance', 'Overtime'],
+        experience: 'No experience required',
+        education: 'Basic literacy',
+        ageMin: 20,
+        ageMax: 35,
+        featured: false,
+        status: 'active' as const,
+      },
+      {
+        title: 'Cook / Chef',
+        slug: 'cook-chef-qatar',
+        company: 'Pearl Catering Services',
+        countryName: 'Qatar',
+        categoryName: 'Hospitality',
+        jobType: 'Full-time' as const,
+        gender: 'Any' as const,
+        salaryAmount: 1800,
+        salaryCurrency: 'QAR',
+        salaryPeriod: 'month',
+        vacancies: 8,
+        ltNumber: '349007',
+        postedDate: daysFromNow(-1),
+        deadline: daysFromNow(38),
+        requirements: 'Minimum 3 years of experience as a cook in hotels, restaurants or catering companies. Knowledge of continental and Asian dishes is preferred.',
+        benefits: ['Food', 'Accommodation', 'Transportation', 'Medical Insurance', 'Overtime'],
+        experience: '3+ years as a cook/chef',
+        education: 'SEE or above, culinary training preferred',
+        ageMin: 24,
+        ageMax: 40,
+        featured: true,
+        status: 'active' as const,
+      },
+      {
+        title: 'Cleaner',
+        slug: 'cleaner-saudi-arabia',
+        company: 'Jeddah Facility Care Co.',
+        countryName: 'Saudi Arabia',
+        categoryName: 'Domestic Worker',
+        jobType: 'Full-time' as const,
+        gender: 'Any' as const,
+        salaryAmount: 900,
+        salaryCurrency: 'SAR',
+        salaryPeriod: 'month',
+        vacancies: 35,
+        ltNumber: '349008',
+        postedDate: daysFromNow(-6),
+        deadline: daysFromNow(27),
+        requirements: 'Responsible for cleaning and housekeeping duties in commercial facilities. Must be physically fit, honest and hardworking. Experience is a plus but not required.',
+        benefits: ['Food', 'Accommodation', 'Transportation', 'Medical Insurance'],
+        experience: 'No experience required',
+        education: 'Basic literacy',
+        ageMin: 20,
+        ageMax: 38,
+        featured: false,
+        status: 'active' as const,
+      },
+      {
+        title: 'Caregiver',
+        slug: 'caregiver-japan',
+        company: 'Osaka Care Home',
+        countryName: 'Japan',
+        categoryName: 'Healthcare',
+        jobType: 'Full-time' as const,
+        gender: 'Female' as const,
+        salaryAmount: 160000,
+        salaryCurrency: 'JPY',
+        salaryPeriod: 'month',
+        vacancies: 10,
+        ltNumber: '349009',
+        postedDate: daysFromNow(-3),
+        deadline: daysFromNow(42),
+        requirements: 'Basic Japanese language (JLPT N4 or equivalent) is required; training support is provided. Must be patient, caring and willing to work in elderly care facilities.',
+        benefits: ['Accommodation', 'Medical Insurance', 'Transportation'],
+        experience: 'Caregiving experience or training preferred',
+        education: '+2 or above',
+        ageMin: 20,
+        ageMax: 35,
+        featured: false,
+        status: 'active' as const,
+      },
+      {
+        title: 'Production Worker',
+        slug: 'production-worker-romania',
+        company: 'Cluj Manufacturing SRL',
+        countryName: 'Romania',
+        categoryName: 'Manufacturing',
+        jobType: 'Contract' as const,
+        gender: 'Any' as const,
+        salaryAmount: 2500,
+        salaryCurrency: 'RON',
+        salaryPeriod: 'month',
+        vacancies: 20,
+        ltNumber: '349010',
+        postedDate: daysFromNow(-2),
+        deadline: daysFromNow(45),
+        requirements: 'Able to work on production lines and operate basic machinery under supervision. Willing to work in shifts. Basic English communication is required.',
+        benefits: ['Food', 'Accommodation', 'Transportation', 'Medical Insurance', 'Overtime'],
+        experience: 'Factory experience preferred',
+        education: 'SEE or above',
+        ageMin: 20,
+        ageMax: 40,
+        featured: false,
+        status: 'active' as const,
+      },
+    ];
+
+    const jobIdBySlug = new Map<string, string>();
+    for (const job of jobsData) {
+      const existing = await db
+        .select()
+        .from(schema.jobs)
+        .where(eq(schema.jobs.slug, job.slug))
+        .limit(1);
+
+      if (existing.length === 0) {
+        const { countryName, categoryName, ...jobValues } = job;
+        const [created] = await db
+          .insert(schema.jobs)
+          .values({
+            ...jobValues,
+            countryId: countryIdByName.get(countryName)!,
+            categoryId: categoryIdByName.get(categoryName) ?? null,
+          })
+          .returning();
+        jobIdBySlug.set(job.slug, created.id);
+        console.log(`✓ Created job: ${job.title} (${countryName})`);
+      } else {
+        jobIdBySlug.set(job.slug, existing[0].id);
+      }
+    }
+
+    console.log('\n--- Seeding Demo Services ---');
+    const existingServices = await db.select().from(schema.services).limit(1);
+
+    if (existingServices.length === 0) {
+      await db.insert(schema.services).values([
+        {
+          name: 'Overseas Recruitment',
+          slug: 'overseas-recruitment',
+          shortDescription: 'Verified overseas job demands from licensed employers in the Gulf, Europe and Asia.',
+          description: 'We connect Nepali workers with genuine, government-approved overseas employment opportunities. Every demand is verified against the Department of Foreign Employment (DoFE) approval before we start recruiting, so candidates only apply for real, legal jobs with transparent salary and benefits.',
+          features: ['DoFE-approved demands only', 'Transparent salary & benefits', 'Country-wise job matching', 'Employer verification'],
+          isActive: true,
+          sortOrder: 1,
+        },
+        {
+          name: 'Training & Orientation',
+          slug: 'training-orientation',
+          shortDescription: 'Pre-departure orientation and skill training so workers leave Nepal fully prepared.',
+          description: 'Before departure, every worker completes the government-mandated pre-departure orientation covering destination country laws, culture, workplace safety and financial literacy. We also arrange trade skill testing and language support for selected destinations such as Japan.',
+          features: ['Government-mandated orientation', 'Trade skill testing', 'Language & culture briefing', 'Safety and rights awareness'],
+          isActive: true,
+          sortOrder: 2,
+        },
+        {
+          name: 'Travel Management',
+          slug: 'travel-management',
+          shortDescription: 'Complete documentation, medical, visa stamping and flight arrangement support.',
+          description: 'From passport and documentation checks to medical examination, visa stamping, labour permit and flight booking, our team manages the full deployment process step by step and keeps candidates and their families informed at every stage until safe departure.',
+          features: ['Documentation & verification', 'Medical coordination', 'Visa & labour permit processing', 'Flight arrangement'],
+          isActive: true,
+          sortOrder: 3,
+        },
+      ]);
+      console.log('✓ Demo services seeded successfully!');
+    } else {
+      console.log('Services already exist, skipping.');
+    }
+
+    console.log('\n--- Seeding Demo Testimonials ---');
+    const existingTestimonials = await db.select().from(schema.testimonials).limit(1);
+
+    if (existingTestimonials.length === 0) {
+      await db.insert(schema.testimonials).values([
+        {
+          name: 'Ramesh Tamang',
+          message: 'I got my factory job in Malaysia through this agency. The salary and benefits were exactly as promised in the demand, and the team guided me through every step from medical to my flight.',
+          designation: 'Factory Worker, Malaysia',
+          sortOrder: 1,
+        },
+        {
+          name: 'Bikash Gurung',
+          message: 'The process was fully transparent. I knew the total cost before I paid anything, and I received my visa and ticket on time. I am now working as a waiter in a hotel in Doha.',
+          designation: 'Waiter, Qatar',
+          sortOrder: 2,
+        },
+        {
+          name: 'Sunita Rai',
+          message: 'As a woman going abroad for the first time, I was nervous. The counselors explained everything clearly, helped with my Japanese language training, and I am now happily working in a care home in Osaka.',
+          designation: 'Caregiver, Japan',
+          sortOrder: 3,
+        },
+        {
+          name: 'Khalid Al Mansoori',
+          message: 'We have recruited hospitality staff from Nepal through this agency for two years. Candidates arrive well-screened, documented and ready to work. A reliable recruitment partner.',
+          designation: 'HR Manager, Doha Grand Hotel',
+          sortOrder: 4,
+        },
+      ]);
+      console.log('✓ Demo testimonials seeded successfully!');
+    } else {
+      console.log('Testimonials already exist, skipping.');
+    }
+
+    console.log('\n--- Seeding Demo FAQs ---');
+    const existingFaqs = await db.select().from(schema.faqs).limit(1);
+
+    if (existingFaqs.length === 0) {
+      await db.insert(schema.faqs).values([
+        {
+          question: 'What documents do I need to apply for a foreign job?',
+          answer: 'You need a valid passport, citizenship certificate, recent passport-size photos and your academic certificates (for skilled jobs). Our documentation team will verify your documents and guide you if anything is missing.',
+          sortOrder: 1,
+          isActive: true,
+        },
+        {
+          question: 'How long does the whole process take?',
+          answer: 'In most cases the process takes 4 to 10 weeks after selection, depending on the destination country. This includes documentation, medical examination, visa stamping, labour permit and flight arrangement. We keep you updated at every step.',
+          sortOrder: 2,
+          isActive: true,
+        },
+        {
+          question: 'How much does it cost? Are the charges transparent?',
+          answer: 'We only charge the government-approved service charge set by the Department of Foreign Employment (DoFE) for each country, and every payment is made against an official receipt. The full cost breakdown is explained and given to you in writing before you pay.',
+          sortOrder: 3,
+          isActive: true,
+        },
+        {
+          question: 'What happens in the medical examination?',
+          answer: 'A medical check-up at a government-approved medical center is mandatory for foreign employment. It covers general health, blood tests, chest X-ray and fitness for the destination country. If any issue is found, we guide you on the next steps before proceeding further.',
+          sortOrder: 4,
+          isActive: true,
+        },
+        {
+          question: 'What are the age limits for foreign employment?',
+          answer: 'Most destinations accept workers between 18 and 40 years of age, though the exact limit depends on the country and job type. Each job listing on our website shows the specific age range for that demand.',
+          sortOrder: 5,
+          isActive: true,
+        },
+        {
+          question: 'I do not have a passport yet. Can I still apply?',
+          answer: 'Yes, you can apply and start your documentation with us. We will guide you through the passport application process at your District Administration Office, and your job processing will continue once your passport is ready.',
+          sortOrder: 6,
+          isActive: true,
+        },
+      ]);
+      console.log('✓ Demo FAQs seeded successfully!');
+    } else {
+      console.log('FAQs already exist, skipping.');
+    }
+
+    console.log('\n--- Seeding Demo Team Members ---');
+    const existingTeam = await db.select().from(schema.teamMembers).limit(1);
+
+    if (existingTeam.length === 0) {
+      await db.insert(schema.teamMembers).values([
+        {
+          name: 'Prakash Shrestha',
+          slug: 'prakash-shrestha',
+          designation: 'Managing Director',
+          message: 'Committed to ethical, transparent recruitment that protects every Nepali worker we send abroad.',
+          sortOrder: 1,
+        },
+        {
+          name: 'Nirmala Adhikari',
+          slug: 'nirmala-adhikari',
+          designation: 'Operations Manager',
+          message: 'Oversees employer relations and deployment operations across all destination countries.',
+          sortOrder: 2,
+        },
+        {
+          name: 'Deepak Karki',
+          slug: 'deepak-karki',
+          designation: 'Documentation Officer',
+          message: 'Makes sure every document, permit and visa file is complete and correct before submission.',
+          sortOrder: 3,
+        },
+        {
+          name: 'Sabina Thapa',
+          slug: 'sabina-thapa',
+          designation: 'Counselor',
+          message: 'Guides candidates and their families through job selection, costs and pre-departure preparation.',
+          sortOrder: 4,
+        },
+      ]);
+      console.log('✓ Demo team members seeded successfully!');
+    } else {
+      console.log('Team members already exist, skipping.');
+    }
+
+    console.log('\n--- Seeding Demo Brands ---');
+    const existingBrands = await db.select().from(schema.brands).limit(1);
+
+    if (existingBrands.length === 0) {
+      await db.insert(schema.brands).values([
+        { name: 'Doha Grand Hotel', sortOrder: 1, isActive: true },
+        { name: 'Riyadh Build Contracting', sortOrder: 2, isActive: true },
+        { name: 'Dubai Logistics LLC', sortOrder: 3, isActive: true },
+        { name: 'Penang Electronics', sortOrder: 4, isActive: true },
+        { name: 'Kuwait Shield Security', sortOrder: 5, isActive: true },
+        { name: 'Sharjah Industrial Group', sortOrder: 6, isActive: true },
+      ]);
+      console.log('✓ Demo brands seeded successfully!');
+    } else {
+      console.log('Brands already exist, skipping.');
+    }
+
+    console.log('\n--- Seeding Demo Applicants ---');
+    const existingApplicants = await db.select().from(schema.applicants).limit(1);
+
+    if (existingApplicants.length === 0) {
+      await db.insert(schema.applicants).values([
+        {
+          jobId: jobIdBySlug.get('waiter-qatar') ?? null,
+          fullName: 'Hari Bahadur Thapa',
+          phone: '+977-9851000001',
+          email: 'hari.thapa.demo@example.com',
+          dateOfBirth: '1998-05-14',
+          gender: 'Male',
+          maritalStatus: 'Single',
+          province: 'Bagmati',
+          district: 'Kathmandu',
+          currentAddress: 'Kapan, Kathmandu',
+          educationLevel: '+2 / Intermediate',
+          message: 'I have 2 years of experience as a waiter in a restaurant in Pokhara and I am ready to join immediately.',
+          status: 'new' as const,
+        },
+        {
+          jobId: jobIdBySlug.get('factory-worker-malaysia') ?? null,
+          fullName: 'Mina Kumari Chaudhary',
+          phone: '+977-9851000002',
+          email: 'mina.chaudhary.demo@example.com',
+          dateOfBirth: '2001-09-02',
+          gender: 'Female',
+          maritalStatus: 'Single',
+          province: 'Lumbini',
+          district: 'Rupandehi',
+          currentAddress: 'Butwal, Rupandehi',
+          educationLevel: 'SEE',
+          message: 'I am interested in the Malaysia factory job. My passport is ready and I can attend the interview any day.',
+          status: 'shortlisted' as const,
+        },
+      ]);
+      console.log('✓ Demo applicants seeded successfully!');
+    } else {
+      console.log('Applicants already exist, skipping.');
     }
 
     console.log('\n✅ All permissions seeded successfully!');
