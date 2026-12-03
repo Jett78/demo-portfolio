@@ -23,7 +23,7 @@ export default async function TeamSection() {
           </p>
         </div>
 
-        <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="mt-16 grid grid-cols-2 gap-4 sm:gap-8 lg:grid-cols-3 xl:grid-cols-4">
           {teamMembers.map((member) => (
             <TeamCard key={member.id} member={member} />
           ))}

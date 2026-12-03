@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Check, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 
 const reasons = [
   {
@@ -57,7 +57,7 @@ export default function WhyChooseSection() {
             </p>
           </motion.div>
 
-          <div className="lg:col-span-3 space-y-4">
+          <div className="grid gap-5 sm:grid-cols-2 lg:col-span-3">
             {reasons.map((reason, i) => (
               <motion.div
                 key={reason.title}
@@ -65,19 +65,19 @@ export default function WhyChooseSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.07, duration: 0.4 }}
                 viewport={{ once: true }}
-                className="group relative rounded-xl border border-gray-200 bg-white p-6 transition-all hover:border-primarymain/20 hover:shadow-xs hover:shadow-primarymain/5"
+                className={`group rounded-2xl border border-gray-200 p-7 shadow-xs transition-all duration-300 hover:border-primarymain/30 hover:shadow-xs ${
+                  i % 2 === 1 ? "bg-primarymain/5" : "bg-white"
+                }`}
               >
-                <div className="flex items-start gap-4">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primarymain/5 ring-1 ring-inset ring-primarymain/20 transition-colors group-hover:bg-primarymain/10">
-                    <Check className="h-4 w-4 text-primarymain" />
-                  </div>
-                  <div>
-                    <h3 className="text-base font-semibold text-textforeground">{reason.title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-gray-500">
-                      {reason.description}
-                    </p>
-                  </div>
+                <div className="text-3xl font-extrabold tracking-tight text-primarymain">
+                  {String(i + 1).padStart(2, "0")}
                 </div>
+                <h3 className="mt-4 text-base font-semibold text-textforeground">
+                  {reason.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-gray-500">
+                  {reason.description}
+                </p>
               </motion.div>
             ))}
           </div>

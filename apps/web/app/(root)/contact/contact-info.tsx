@@ -60,8 +60,8 @@ const ContactInfo = ({ companyInfo }: ContactInfoProps) => {
       <p className="text-white/90 text-sm mb-3">
         Get in touch with us through any of these channels
       </p>
-      <p className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white/90 mb-8">
-        <ShieldCheck className="h-3.5 w-3.5 text-secondarymain" />
+      <p className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-white ring-1 ring-inset ring-white/10 mb-8">
+        <ShieldCheck className="h-3.5 w-3.5 text-white/80" />
         {LICENCE_TEXT}
       </p>
 
@@ -69,7 +69,7 @@ const ContactInfo = ({ companyInfo }: ContactInfoProps) => {
         {item.map((info, index) => {
           const content = (
             <div className="flex gap-4 items-start group hover:translate-x-1 transition-transform duration-200">
-              <span className="flex justify-center items-center h-14 w-14 bg-white/20 backdrop-blur-sm rounded-xl text-white group-hover:bg-white/30 transition-colors duration-200 flex-shrink-0">
+              <span className="flex justify-center items-center h-14 w-14 bg-white/10 backdrop-blur-sm rounded-xl text-white ring-1 ring-inset ring-white/10 group-hover:bg-white/20 transition-colors duration-200 flex-shrink-0">
                 {info.icon}
               </span>
 

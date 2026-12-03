@@ -7,56 +7,67 @@ interface TeamCardProps {
   member: TeamMember;
 }
 
+function getInitials(name: string) {
+  return name
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part.charAt(0).toUpperCase())
+    .join("");
+}
+
 export default function TeamCard({ member }: TeamCardProps) {
   return (
     <Link
       href={`/about/team/${member.slug}`}
-      className="group block relative bg-white rounded-2xl p-6 shadow-xs ring-1 ring-gray-950/5 hover:shadow-xs hover:ring-primarymain/20 transition-all duration-300"
+      className="group relative block aspect-[3/4] overflow-hidden rounded-2xl shadow-xs ring-1 ring-gray-950/5 transition-all duration-300 hover:shadow-xs hover:ring-primarymain/20"
     >
-      <div className="flex flex-col items-center text-center">
-        <div className="relative">
-          {member.avatar ? (
-            <Image
-              src={member.avatar}
-              alt={member.name}
-              width={96}
-              height={96}
-              className="size-24 rounded-full object-cover ring-4 ring-white shadow-xs"
-            />
-          ) : (
-            <div className="size-24 rounded-full bg-gradient-to-br from-primarymain to-secondarymain flex items-center justify-center text-white font-bold text-3xl ring-4 ring-white shadow-xs">
-              {member.name.charAt(0).toUpperCase()}
-            </div>
-          )}
+      {member.avatar ? (
+        <Image
+          src={member.avatar}
+          alt={member.name}
+          fill
+          className="object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+      ) : (
+        <div className="absolute inset-0 flex items-center justify-center bg-primarymain/10">
+          <span className="text-6xl font-bold text-primarymain">
+            {getInitials(member.name)}
+          </span>
+        </div>
+      )}
+
+      {/* Bottom overlay */}
+      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-5 pt-20">
+        <div className="flex items-end justify-between gap-3">
+          <div>
+            <h3 className="text-lg font-semibold leading-snug text-white">
+              {member.name}
+            </h3>
+            {member.designation && (
+              <p className="mt-0.5 text-sm text-white/80">
+                {member.designation}
+              </p>
+            )}
+            {member.joinedDate && (
+              <div className="mt-2 flex items-center gap-1.5 text-xs text-white/70">
+                <Calendar className="size-3.5" />
+                <span>
+                  Joined{" "}
+                  {new Date(member.joinedDate).toLocaleDateString("en-US", {
+                    month: "short",
+                    year: "numeric",
+                  })}
+                </span>
+              </div>
+            )}
+          </div>
           {member.whatsappUrl && (
-            <span className="absolute -bottom-1 -right-1 size-8 bg-green-500 rounded-full flex items-center justify-center text-white shadow-xs">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-green-500 text-white shadow-xs">
               <MessageCircle className="size-4" />
             </span>
           )}
         </div>
-
-        <h3 className="mt-5 text-lg font-bold text-textforeground group-hover:text-primarymain transition-colors">
-          {member.name}
-        </h3>
-
-        {member.designation && (
-          <p className="mt-1 text-sm font-medium text-primarymain">
-            {member.designation}
-          </p>
-        )}
-
-        {member.joinedDate && (
-          <div className="mt-3 flex items-center gap-1.5 text-xs text-slate-400">
-            <Calendar className="size-3.5" />
-            <span>
-              Joined{" "}
-              {new Date(member.joinedDate).toLocaleDateString("en-US", {
-                month: "short",
-                year: "numeric",
-              })}
-            </span>
-          </div>
-        )}
       </div>
     </Link>
   );
