@@ -53,7 +53,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
     .slice(0, 3);
 
   return (
-    <section className="relative overflow-hidden">
+    <section className="relative overflow-x-clip">
       {/* Hero */}
       <div className="relative bg-slate-950 pt-32 pb-16 sm:pt-40 sm:pb-20">
         {/* Background */}
@@ -77,7 +77,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               fill
               className="object-cover opacity-20"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-primarymain via-primarymain/80 to-primarymain/60" />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/80 to-slate-950/60" />
           </div>
         )}
 
@@ -218,51 +218,49 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             </div>
 
             {/* Sidebar */}
-            <div className="lg:col-span-1">
-              <div className="sticky top-32 space-y-6">
-                {/* CTA Card */}
-                <div className="rounded-3xl bg-white p-6 shadow-xs ring-1 ring-slate-900/5">
-                  <h3 className="text-lg font-bold text-textforeground mb-2">
-                    Ready to get started?
-                  </h3>
-                  <p className="text-sm text-slate-500 mb-6">
-                    Talk to our team today — whether you are a worker planning
-                    to go abroad or an employer looking to hire from Nepal.
-                  </p>
-                  <Link
-                    href="/contact"
-                    className="flex w-full items-center justify-center gap-2 rounded-2xl bg-primarymain px-6 py-4 text-sm font-semibold text-white transition-all hover:bg-primarymain hover:shadow-xs hover:shadow-primarymain/25"
-                  >
-                    <MessageSquare className="h-4 w-4" />
-                    Get in Touch
-                  </Link>
-                </div>
+            <div className="lg:col-span-1 space-y-6">
+              {/* CTA Card */}
+              <div className="rounded-3xl bg-white p-6 shadow-xs ring-1 ring-slate-900/5 lg:sticky lg:top-32">
+                <h3 className="text-lg font-bold text-textforeground mb-2">
+                  Ready to get started?
+                </h3>
+                <p className="text-sm text-slate-500 mb-6">
+                  Talk to our team today — whether you are a worker planning
+                  to go abroad or an employer looking to hire from Nepal.
+                </p>
+                <Link
+                  href="/contact"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-primarymain px-6 py-4 text-sm font-semibold text-white transition-all hover:bg-primarymain hover:shadow-xs hover:shadow-primarymain/25"
+                >
+                  <MessageSquare className="h-4 w-4" />
+                  Get in Touch
+                </Link>
+              </div>
 
-                {/* Quick Stats */}
-                {(service.price || service.offerPrice) && (
-                  <div className="rounded-3xl bg-white p-6 shadow-xs ring-1 ring-slate-900/5">
-                    <h3 className="text-sm font-semibold text-textforeground mb-4 uppercase tracking-wider">
-                      Pricing Details
-                    </h3>
-                    <div className="space-y-4">
-                      {service.offerPrice && (
-                        <div className="flex items-center justify-between">
-                          <span className="text-sm text-slate-500">You save</span>
-                          <span className="text-sm font-bold text-primarymain">
-                            {formatPrice((service.price ?? 0) - (service.offerPrice ?? 0))}
-                          </span>
-                        </div>
-                      )}
-                      <div className="pt-4 border-t border-slate-100">
-                        <div className="text-sm text-slate-500 mb-1">Starting from</div>
-                        <div className="text-2xl font-extrabold text-primarymain">
-                          {formatPrice(service.offerPrice || service.price)}
-                        </div>
+              {/* Quick Stats */}
+              {(service.price || service.offerPrice) && (
+                <div className="rounded-3xl bg-white p-6 shadow-xs ring-1 ring-slate-900/5">
+                  <h3 className="text-sm font-semibold text-textforeground mb-4 uppercase tracking-wider">
+                    Pricing Details
+                  </h3>
+                  <div className="space-y-4">
+                    {service.offerPrice && (
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-slate-500">You save</span>
+                        <span className="text-sm font-bold text-primarymain">
+                          {formatPrice((service.price ?? 0) - (service.offerPrice ?? 0))}
+                        </span>
+                      </div>
+                    )}
+                    <div className="pt-4 border-t border-slate-100">
+                      <div className="text-sm text-slate-500 mb-1">Starting from</div>
+                      <div className="text-2xl font-extrabold text-primarymain">
+                        {formatPrice(service.offerPrice || service.price)}
                       </div>
                     </div>
                   </div>
-                )}
-              </div>
+                </div>
+              )}
             </div>
           </div>
 
