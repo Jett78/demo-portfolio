@@ -67,7 +67,7 @@ export async function Footer() {
   return (
     <footer className="relative overflow-hidden bg-slate-950">
       {/* Subtle gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-600/10 via-transparent to-cyan-500/5 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-br from-primarymain/10 via-transparent to-secondarymain/5 pointer-events-none" />
 
       <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-5 lg:gap-10">
@@ -90,7 +90,7 @@ export async function Footer() {
             </Link>
 
             <p className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-white/85">
-              <ShieldCheck className="h-3.5 w-3.5 text-cyan-400" />
+              <ShieldCheck className="h-3.5 w-3.5 text-secondarymain" />
               {LICENCE_TEXT}
             </p>
 
@@ -281,7 +281,7 @@ export async function Footer() {
                     <li>
                       <Link
                         href="/jobs"
-                        className="text-sm font-semibold text-cyan-400 transition-all hover:pl-1 hover:text-cyan-300"
+                        className="text-sm font-semibold text-secondarymain transition-all hover:pl-1 hover:text-secondarymain"
                       >
                         View All Countries
                       </Link>

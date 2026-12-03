@@ -45,25 +45,25 @@ export function Hero({ countries, categories }: HeroProps) {
   };
 
   return (
-    <section className="relative overflow-hidden bg-linear-to-br from-blue-50 via-white to-cyan-50">
+    <section className="relative overflow-hidden bg-linear-to-br from-primarymain/5 via-white to-secondarymain/10">
       {/* Dot grid decoration */}
       <div
         className="absolute right-10 top-24 hidden h-48 w-48 opacity-40 lg:block"
         style={{
           backgroundImage:
-            "radial-gradient(circle at 1.5px 1.5px, #2563eb 1.5px, transparent 0)",
+            "radial-gradient(circle at 1.5px 1.5px, var(--color-primarymain) 1.5px, transparent 0)",
           backgroundSize: "18px 18px",
         }}
       />
-      <div className="absolute -left-20 bottom-0 h-64 w-64 rounded-full bg-blue-100/60 blur-3xl" />
+      <div className="absolute -left-20 bottom-0 h-64 w-64 rounded-full bg-primarymain/10/60 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 pt-36 pb-20 sm:px-6 sm:pt-40 lg:px-8 lg:pb-28">
         <div className="grid items-center gap-16 lg:grid-cols-2">
           {/* Left content */}
           <motion.div variants={container} initial="hidden" animate="show">
             <motion.div variants={item}>
-              <span className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white/80 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-blue-700 shadow-sm backdrop-blur-sm">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-blue-600/10">
+              <span className="inline-flex items-center gap-2 rounded-full border border-primarymain/10 bg-white/80 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-primarymain shadow-sm backdrop-blur-sm">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primarymain/10">
                   <ShieldCheck className="h-3 w-3 text-primarymain" />
                 </span>
                 Connecting Talent and Opportunity
@@ -72,10 +72,10 @@ export function Hero({ countries, categories }: HeroProps) {
 
             <motion.h1
               variants={item}
-              className="mt-7 text-4xl font-extrabold leading-[1.12] tracking-tight text-gray-900 sm:text-5xl xl:text-[3.4rem]"
+              className="mt-7 text-4xl font-extrabold leading-[1.12] tracking-tight text-textforeground sm:text-5xl xl:text-[3.4rem]"
             >
               Connecting Nepali talent with{" "}
-              <span className="bg-linear-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-primarymain to-secondarymain bg-clip-text text-transparent">
                 global opportunities
               </span>
             </motion.h1>
@@ -95,14 +95,14 @@ export function Hero({ countries, categories }: HeroProps) {
             >
               <Link
                 href="/jobs"
-                className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-blue-600 to-cyan-500 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-500/25 transition-all duration-300 hover:shadow-xl hover:shadow-blue-500/30 hover:scale-[1.03]"
+                className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-primarymain to-secondarymain px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-primarymain/25 transition-all duration-300 hover:shadow-xl hover:shadow-primarymain/30 hover:scale-[1.03]"
               >
                 <Briefcase className="h-4 w-4" />
                 I Want to Apply
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-7 py-3.5 text-sm font-semibold text-gray-800 transition-all duration-300 hover:border-blue-600 hover:text-primarymain"
+                className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-7 py-3.5 text-sm font-semibold text-gray-800 transition-all duration-300 hover:border-primarymain hover:text-primarymain"
               >
                 I Want to Hire
                 <ArrowRight className="h-4 w-4" />
@@ -113,7 +113,7 @@ export function Hero({ countries, categories }: HeroProps) {
             <motion.form
               variants={item}
               onSubmit={handleSearch}
-              className="mt-10 flex flex-col gap-2 rounded-2xl bg-white p-2 shadow-xl shadow-blue-600/5 ring-1 ring-gray-950/5 sm:flex-row sm:items-center sm:rounded-full"
+              className="mt-10 flex flex-col gap-2 rounded-2xl bg-white p-2 shadow-xl shadow-primarymain/5 ring-1 ring-gray-950/5 sm:flex-row sm:items-center sm:rounded-full"
             >
               <label className="flex flex-1 items-center gap-2 px-3">
                 <Search className="h-4 w-4 shrink-0 text-gray-400" />
@@ -158,7 +158,7 @@ export function Hero({ countries, categories }: HeroProps) {
                   <Link
                     key={category.id}
                     href={`/jobs?categoryId=${category.id}`}
-                    className="rounded-full border border-blue-100 bg-white px-3.5 py-1.5 text-xs font-medium text-gray-700 transition-all hover:border-blue-600 hover:text-primarymain"
+                    className="rounded-full border border-primarymain/10 bg-white px-3.5 py-1.5 text-xs font-medium text-gray-700 transition-all hover:border-primarymain hover:text-primarymain"
                   >
                     {category.name}
                   </Link>
@@ -175,7 +175,7 @@ export function Hero({ countries, categories }: HeroProps) {
             className="relative mx-auto hidden w-full max-w-md sm:block lg:max-w-none"
           >
             <div className="relative mx-auto aspect-square w-[82%]">
-              <div className="absolute inset-0 rotate-45 overflow-hidden rounded-[2.5rem] shadow-2xl shadow-blue-600/20 ring-1 ring-gray-950/10">
+              <div className="absolute inset-0 rotate-45 overflow-hidden rounded-[2.5rem] shadow-2xl shadow-primarymain/20 ring-1 ring-gray-950/10">
                 <Image
                   src="https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1200&auto=format&fit=crop"
                   alt="Our team connecting talent with employers"
@@ -185,7 +185,7 @@ export function Hero({ countries, categories }: HeroProps) {
                 />
               </div>
               {/* Blue circle accent */}
-              <div className="absolute -bottom-8 -left-8 flex h-28 w-28 items-center justify-center rounded-full bg-linear-to-br from-blue-600 to-cyan-500 text-center shadow-xl shadow-blue-500/30">
+              <div className="absolute -bottom-8 -left-8 flex h-28 w-28 items-center justify-center rounded-full bg-linear-to-br from-primarymain to-secondarymain text-center shadow-xl shadow-primarymain/30">
                 <div className="px-2 text-white">
                   <p className="text-xl font-extrabold leading-none">15+</p>
                   <p className="mt-1 text-[10px] font-medium uppercase tracking-wide text-white/85">
@@ -195,7 +195,7 @@ export function Hero({ countries, categories }: HeroProps) {
               </div>
               {/* Floating card */}
               <div className="absolute -right-4 top-6 rounded-2xl bg-white px-4 py-3 shadow-xl ring-1 ring-gray-950/5">
-                <p className="text-lg font-extrabold leading-none text-gray-900">
+                <p className="text-lg font-extrabold leading-none text-textforeground">
                   36,000+
                 </p>
                 <p className="mt-1 text-[11px] font-medium text-gray-500">

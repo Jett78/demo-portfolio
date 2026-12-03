@@ -13,10 +13,10 @@ export default async function FeaturedJobs() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-700 ring-1 ring-inset ring-blue-600/20">
+            <span className="inline-flex items-center gap-2 rounded-full bg-primarymain/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-primarymain ring-1 ring-inset ring-primarymain/20">
               Latest Openings
             </span>
-            <h2 className="mt-6 text-3xl font-extrabold text-gray-900 sm:text-4xl">
+            <h2 className="mt-6 text-3xl font-extrabold text-textforeground sm:text-4xl">
               Featured job <span className="text-primarymain">opportunities</span>
             </h2>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-gray-600">
@@ -26,7 +26,7 @@ export default async function FeaturedJobs() {
           </div>
           <Link
             href="/jobs"
-            className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-blue-600 to-cyan-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/25 transition-all duration-300 hover:shadow-xl hover:scale-[1.03]"
+            className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-primarymain to-secondarymain px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primarymain/25 transition-all duration-300 hover:shadow-xl hover:scale-[1.03]"
           >
             View All Jobs
             <ArrowRight className="h-4 w-4" />
