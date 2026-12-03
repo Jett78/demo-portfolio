@@ -85,7 +85,7 @@ export default function StorySection() {
             viewport={{ once: true }}
             className="relative"
           >
-            <div className="relative h-[420px] overflow-hidden rounded-3xl shadow-2xl ring-1 ring-gray-950/10">
+            <div className="relative h-[420px] overflow-hidden rounded-3xl shadow-xs ring-1 ring-gray-950/10">
               <Image
                 src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200&auto=format&fit=crop"
                 alt="Workers preparing for overseas employment"
@@ -93,7 +93,7 @@ export default function StorySection() {
                 className="object-cover"
               />
             </div>
-            <div className="absolute -bottom-6 -left-4 flex items-center gap-4 rounded-2xl bg-linear-to-br from-primarymain to-secondarymain px-6 py-5 shadow-2xl shadow-primarymain/30 sm:-left-6">
+            <div className="absolute -bottom-6 -left-4 flex items-center gap-4 rounded-2xl bg-linear-to-br from-primarymain to-secondarymain px-6 py-5 shadow-xs shadow-primarymain/30 sm:-left-6">
               <span className="text-3xl font-extrabold text-white">15+</span>
               <span className="text-xs font-medium uppercase tracking-wide text-white/85">
                 Years Experience

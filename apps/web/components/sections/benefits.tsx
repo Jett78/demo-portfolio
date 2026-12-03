@@ -52,7 +52,7 @@ export default function Benefits() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.12, duration: 0.45 }}
               viewport={{ once: true }}
-              className="relative overflow-hidden rounded-3xl bg-white p-8 shadow-sm ring-1 ring-gray-950/5 transition-all duration-300 hover:shadow-xl"
+              className="relative overflow-hidden rounded-3xl bg-white p-8 shadow-xs ring-1 ring-gray-950/5 transition-all duration-300 hover:shadow-xs"
             >
               <span className="pointer-events-none absolute -top-3 right-4 text-[88px] font-extrabold leading-none text-transparent [-webkit-text-stroke:1.5px_color-mix(in_srgb,var(--color-primarymain)_18%,transparent)]">
                 {benefit.number}

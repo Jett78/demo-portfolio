@@ -25,7 +25,7 @@ export default function CtaBand() {
             <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Link
                 href="/jobs"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-primarymain shadow-lg transition-all duration-300 hover:shadow-xl hover:scale-[1.03]"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-primarymain shadow-xs transition-all duration-300 hover:shadow-xs hover:scale-[1.03]"
               >
                 Browse Jobs
                 <ArrowRight className="h-4 w-4" />

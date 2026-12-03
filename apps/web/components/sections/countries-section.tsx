@@ -58,7 +58,7 @@ export default async function CountriesSection() {
                     <Link
                       key={country.id}
                       href={`/jobs?countryId=${country.id}`}
-                      className="group inline-flex items-center gap-2.5 rounded-full bg-white py-2.5 pl-4 pr-5 shadow-sm ring-1 ring-gray-950/5 transition-all duration-300 hover:shadow-lg hover:ring-primarymain/25"
+                      className="group inline-flex items-center gap-2.5 rounded-full bg-white py-2.5 pl-4 pr-5 shadow-xs ring-1 ring-gray-950/5 transition-all duration-300 hover:shadow-xs hover:ring-primarymain/25"
                     >
                       {country.imageKey ? (
                         <Image

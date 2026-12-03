@@ -32,9 +32,9 @@ export default function Certificates() {
           {certificates.map((cert) => (
             <div
               key={cert.title}
-              className="flex items-center gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-gray-950/5"
+              className="flex items-center gap-4 rounded-2xl bg-white p-5 shadow-xs ring-1 ring-gray-950/5"
             >
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-primarymain to-secondarymain shadow-lg shadow-primarymain/20">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-primarymain to-secondarymain shadow-xs shadow-primarymain/20">
                 <cert.icon className="h-6 w-6 text-white" />
               </div>
               <div>

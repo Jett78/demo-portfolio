@@ -49,7 +49,7 @@ export default function JobFilters({
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-gray-950/5"
+      className="rounded-2xl bg-white p-5 shadow-xs ring-1 ring-gray-950/5"
     >
       <div className="flex items-center gap-2 text-sm font-semibold text-textforeground">
         <SlidersHorizontal className="h-4 w-4 text-primarymain" />
@@ -113,7 +113,7 @@ export default function JobFilters({
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <button
           type="submit"
-          className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-primarymain to-secondarymain px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-primarymain/25 transition-all duration-300 hover:shadow-xl hover:scale-[1.02]"
+          className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-primarymain to-secondarymain px-6 py-2.5 text-sm font-semibold text-white shadow-xs shadow-primarymain/25 transition-all duration-300 hover:shadow-xs hover:scale-[1.02]"
         >
           <Search className="h-4 w-4" />
           Search Jobs

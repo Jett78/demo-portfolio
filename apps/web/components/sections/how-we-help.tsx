@@ -59,7 +59,7 @@ export default function HowWeHelp() {
               />
             </div>
             {/* Experience badge */}
-            <div className="absolute left-1/2 top-1/2 flex h-32 w-32 -translate-x-1/2 -translate-y-1/3 flex-col items-center justify-center rounded-3xl bg-linear-to-br from-primarymain to-secondarymain text-center shadow-2xl shadow-primarymain/30">
+            <div className="absolute left-1/2 top-1/2 flex h-32 w-32 -translate-x-1/2 -translate-y-1/3 flex-col items-center justify-center rounded-3xl bg-linear-to-br from-primarymain to-secondarymain text-center shadow-xs shadow-primarymain/30">
               <span className="text-3xl font-extrabold text-white">15+</span>
               <span className="px-2 text-[11px] font-medium uppercase tracking-wide text-white/85">
                 Years Experience Working
@@ -102,7 +102,7 @@ export default function HowWeHelp() {
             <div className="mt-9 flex flex-wrap items-center gap-6">
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-primarymain to-secondarymain px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-primarymain/25 transition-all duration-300 hover:shadow-xl hover:scale-[1.03]"
+                className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-primarymain to-secondarymain px-7 py-3.5 text-sm font-semibold text-white shadow-xs shadow-primarymain/25 transition-all duration-300 hover:shadow-xs hover:scale-[1.03]"
               >
                 Explore Our Solutions
                 <ArrowRight className="h-4 w-4" />

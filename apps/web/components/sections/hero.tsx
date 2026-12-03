@@ -62,7 +62,7 @@ export function Hero({ countries, categories }: HeroProps) {
           {/* Left content */}
           <motion.div variants={container} initial="hidden" animate="show">
             <motion.div variants={item}>
-              <span className="inline-flex items-center gap-2 rounded-full border border-primarymain/10 bg-white/80 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-primarymain shadow-sm backdrop-blur-sm">
+              <span className="inline-flex items-center gap-2 rounded-full border border-primarymain/10 bg-white/80 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-primarymain shadow-xs backdrop-blur-sm">
                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primarymain/10">
                   <ShieldCheck className="h-3 w-3 text-primarymain" />
                 </span>
@@ -95,7 +95,7 @@ export function Hero({ countries, categories }: HeroProps) {
             >
               <Link
                 href="/jobs"
-                className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-primarymain to-secondarymain px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-primarymain/25 transition-all duration-300 hover:shadow-xl hover:shadow-primarymain/30 hover:scale-[1.03]"
+                className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-primarymain to-secondarymain px-7 py-3.5 text-sm font-semibold text-white shadow-xs shadow-primarymain/25 transition-all duration-300 hover:shadow-xs hover:shadow-primarymain/30 hover:scale-[1.03]"
               >
                 <Briefcase className="h-4 w-4" />
                 I Want to Apply
@@ -113,7 +113,7 @@ export function Hero({ countries, categories }: HeroProps) {
             <motion.form
               variants={item}
               onSubmit={handleSearch}
-              className="mt-10 flex flex-col gap-2 rounded-2xl bg-white p-2 shadow-xl shadow-primarymain/5 ring-1 ring-gray-950/5 sm:flex-row sm:items-center sm:rounded-full"
+              className="mt-10 flex flex-col gap-2 rounded-2xl bg-white p-2 shadow-xs shadow-primarymain/5 ring-1 ring-gray-950/5 sm:flex-row sm:items-center sm:rounded-full"
             >
               <label className="flex flex-1 items-center gap-2 px-3">
                 <Search className="h-4 w-4 shrink-0 text-gray-400" />
@@ -175,7 +175,7 @@ export function Hero({ countries, categories }: HeroProps) {
             className="relative mx-auto hidden w-full max-w-md sm:block lg:max-w-none"
           >
             <div className="relative mx-auto aspect-square w-[82%]">
-              <div className="absolute inset-0 rotate-45 overflow-hidden rounded-[2.5rem] shadow-2xl shadow-primarymain/20 ring-1 ring-gray-950/10">
+              <div className="absolute inset-0 rotate-45 overflow-hidden rounded-[2.5rem] shadow-xs shadow-primarymain/20 ring-1 ring-gray-950/10">
                 <Image
                   src="https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1200&auto=format&fit=crop"
                   alt="Our team connecting talent with employers"
@@ -185,7 +185,7 @@ export function Hero({ countries, categories }: HeroProps) {
                 />
               </div>
               {/* Blue circle accent */}
-              <div className="absolute -bottom-8 -left-8 flex h-28 w-28 items-center justify-center rounded-full bg-linear-to-br from-primarymain to-secondarymain text-center shadow-xl shadow-primarymain/30">
+              <div className="absolute -bottom-8 -left-8 flex h-28 w-28 items-center justify-center rounded-full bg-linear-to-br from-primarymain to-secondarymain text-center shadow-xs shadow-primarymain/30">
                 <div className="px-2 text-white">
                   <p className="text-xl font-extrabold leading-none">15+</p>
                   <p className="mt-1 text-[10px] font-medium uppercase tracking-wide text-white/85">
@@ -194,7 +194,7 @@ export function Hero({ countries, categories }: HeroProps) {
                 </div>
               </div>
               {/* Floating card */}
-              <div className="absolute -right-4 top-6 rounded-2xl bg-white px-4 py-3 shadow-xl ring-1 ring-gray-950/5">
+              <div className="absolute -right-4 top-6 rounded-2xl bg-white px-4 py-3 shadow-xs ring-1 ring-gray-950/5">
                 <p className="text-lg font-extrabold leading-none text-textforeground">
                   36,000+
                 </p>

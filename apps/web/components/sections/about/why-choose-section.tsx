@@ -65,7 +65,7 @@ export default function WhyChooseSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.07, duration: 0.4 }}
                 viewport={{ once: true }}
-                className="group relative rounded-xl border border-gray-200 bg-white p-6 transition-all hover:border-primarymain/20 hover:shadow-md hover:shadow-primarymain/5"
+                className="group relative rounded-xl border border-gray-200 bg-white p-6 transition-all hover:border-primarymain/20 hover:shadow-xs hover:shadow-primarymain/5"
               >
                 <div className="flex items-start gap-4">
                   <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primarymain/5 ring-1 ring-inset ring-primarymain/20 transition-colors group-hover:bg-primarymain/10">
