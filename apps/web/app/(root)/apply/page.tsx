@@ -28,8 +28,8 @@ export default async function GeneralApplyPage() {
       {/* Hero */}
       <section className="relative overflow-hidden bg-primarymain pt-32 pb-16 sm:pt-40 sm:pb-20">
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-cyan-400/20 blur-3xl" />
-          <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-blue-300/10 blur-3xl" />
+          <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-secondarymain/20 blur-3xl" />
+          <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-secondarymain/10 blur-3xl" />
           <div
             className="absolute inset-0 opacity-[0.03]"
             style={{
@@ -62,7 +62,7 @@ export default async function GeneralApplyPage() {
       <section className="bg-slate-50 py-14 sm:py-16">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="rounded-3xl border border-gray-200 bg-white p-6 sm:p-9">
-            <h2 className="text-xl font-bold text-gray-900">Application form</h2>
+            <h2 className="text-xl font-bold text-textforeground">Application form</h2>
             <p className="mt-2 text-sm leading-relaxed text-gray-500">
               Choose a job if you have one in mind, or leave it as a general
               application.

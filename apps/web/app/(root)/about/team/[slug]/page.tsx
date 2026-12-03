@@ -46,7 +46,7 @@ export default async function TeamMemberPage({ params }: PageProps) {
         <div className="bg-white rounded-3xl shadow-sm ring-1 ring-gray-950/5 overflow-hidden">
           <div className="grid gap-0 lg:grid-cols-2">
             {/* Profile Picture - Right Side (visually on larger screens) */}
-            <div className="relative bg-gradient-to-br from-primarymain to-cyan-600 p-12 lg:p-16 flex items-center justify-center order-1 lg:order-2">
+            <div className="relative bg-gradient-to-br from-primarymain to-secondarymain p-12 lg:p-16 flex items-center justify-center order-1 lg:order-2">
               <div className="relative">
                 {member.avatar ? (
                   <Image
@@ -78,7 +78,7 @@ export default async function TeamMemberPage({ params }: PageProps) {
             {/* Message - Left Side (visually on larger screens) */}
             <div className="p-12 lg:p-16 flex flex-col justify-center order-2 lg:order-1">
               <div>
-                <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900">
+                <h1 className="text-3xl sm:text-4xl font-extrabold text-textforeground">
                   {member.name}
                 </h1>
 

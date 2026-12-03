@@ -133,7 +133,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       {/* Content */}
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div
-          className="prose prose-lg prose-gray prose-headings:font-bold prose-headings:tracking-tight prose-a:text-blue-600 prose-a:no-underline hover:prose-a:underline prose-img:rounded-xl"
+          className="prose prose-lg prose-gray prose-headings:font-bold prose-headings:tracking-tight prose-a:text-primarymain prose-a:no-underline hover:prose-a:underline prose-img:rounded-xl"
           dangerouslySetInnerHTML={{
             __html: blog.description || "<p>No content available.</p>",
           }}
@@ -142,10 +142,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
       {/* Footer */}
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 pb-16">
-        <div className="flex items-center justify-between rounded-2xl bg-blue-50/60 px-8 py-6 ring-1 ring-blue-600/10">
+        <div className="flex items-center justify-between rounded-2xl bg-primarymain/5 px-8 py-6 ring-1 ring-primarymain/10">
           <div>
             <p className="text-sm text-gray-400">Written by</p>
-            <p className="mt-0.5 text-sm font-semibold text-gray-900">
+            <p className="mt-0.5 text-sm font-semibold text-textforeground">
               {company?.companyName || "Our Team"}
             </p>
           </div>
@@ -157,7 +157,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       {relatedPosts.length > 0 && (
         <div className="mx-auto max-w-7xl px-4 pb-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
-            <h2 className="text-2xl font-extrabold text-gray-900">
+            <h2 className="text-2xl font-extrabold text-textforeground">
               More articles
             </h2>
             <Link
