@@ -109,7 +109,7 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
           </div>
           <Link
             href={`/jobs/${job.slug}/apply`}
-            className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-primarymain to-secondarymain px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-primarymain/25 transition-all duration-300 hover:shadow-xl hover:scale-[1.03]"
+            className="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-primarymain to-secondarymain px-7 py-3.5 text-sm font-semibold text-white shadow-xs shadow-primarymain/25 transition-all duration-300 hover:shadow-xs hover:scale-[1.03]"
           >
             Apply for this Job
           </Link>
@@ -117,7 +117,7 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
 
         {/* Summary tiles */}
         <div className="mt-10 grid gap-4 sm:grid-cols-3">
-          <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-950/5">
+          <div className="rounded-2xl bg-white p-6 shadow-xs ring-1 ring-gray-950/5">
             <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gray-400">
               <Building2 className="h-4 w-4 text-primarymain" />
               Company
@@ -126,7 +126,7 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
               {job.company}
             </p>
           </div>
-          <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-950/5">
+          <div className="rounded-2xl bg-white p-6 shadow-xs ring-1 ring-gray-950/5">
             <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gray-400">
               <User className="h-4 w-4 text-primarymain" />
               Gender
@@ -135,7 +135,7 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
               {job.gender}
             </p>
           </div>
-          <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-950/5">
+          <div className="rounded-2xl bg-white p-6 shadow-xs ring-1 ring-gray-950/5">
             <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-gray-400">
               <Wallet className="h-4 w-4 text-primarymain" />
               Salary
@@ -150,7 +150,7 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
           {/* Main column */}
           <div className="space-y-8 lg:col-span-2">
             {job.requirements && (
-              <div className="rounded-2xl bg-white p-7 shadow-sm ring-1 ring-gray-950/5">
+              <div className="rounded-2xl bg-white p-7 shadow-xs ring-1 ring-gray-950/5">
                 <h2 className="text-lg font-bold text-textforeground">Requirements</h2>
                 <div className="mt-4 whitespace-pre-line text-sm leading-relaxed text-gray-600">
                   {job.requirements}
@@ -193,7 +193,7 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
             )}
 
             {job.benefits && job.benefits.length > 0 && (
-              <div className="rounded-2xl bg-white p-7 shadow-sm ring-1 ring-gray-950/5">
+              <div className="rounded-2xl bg-white p-7 shadow-xs ring-1 ring-gray-950/5">
                 <h2 className="text-lg font-bold text-textforeground">What We Offer</h2>
                 <div className="mt-4 flex flex-wrap gap-2.5">
                   {job.benefits.map((benefit) => (
@@ -210,7 +210,7 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
             )}
 
             {job.newspaperAdImage && (
-              <div className="rounded-2xl bg-white p-7 shadow-sm ring-1 ring-gray-950/5">
+              <div className="rounded-2xl bg-white p-7 shadow-xs ring-1 ring-gray-950/5">
                 <h2 className="text-lg font-bold text-textforeground">
                   Original Newspaper Advertisement
                 </h2>
@@ -245,7 +245,7 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
           {/* Sidebar */}
           <aside className="lg:col-span-1">
             <div className="sticky top-32 space-y-6">
-              <div className="rounded-2xl bg-white p-7 shadow-sm ring-1 ring-gray-950/5">
+              <div className="rounded-2xl bg-white p-7 shadow-xs ring-1 ring-gray-950/5">
                 <p className="text-xs font-bold uppercase tracking-wider text-gray-400">
                   Monthly Salary
                 </p>
@@ -256,7 +256,7 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
 
                 <Link
                   href={`/jobs/${job.slug}/apply`}
-                  className="mt-6 flex items-center justify-center gap-2 rounded-full bg-linear-to-r from-primarymain to-secondarymain px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-primarymain/25 transition-all duration-300 hover:shadow-xl hover:scale-[1.02]"
+                  className="mt-6 flex items-center justify-center gap-2 rounded-full bg-linear-to-r from-primarymain to-secondarymain px-6 py-3.5 text-sm font-semibold text-white shadow-xs shadow-primarymain/25 transition-all duration-300 hover:shadow-xs hover:scale-[1.02]"
                 >
                   Apply for this Job
                 </Link>
@@ -273,7 +273,7 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
                 )}
               </div>
 
-              <div className="rounded-2xl bg-white p-7 shadow-sm ring-1 ring-gray-950/5">
+              <div className="rounded-2xl bg-white p-7 shadow-xs ring-1 ring-gray-950/5">
                 <h3 className="flex items-center gap-2 text-base font-bold text-textforeground">
                   <Users className="h-4 w-4 text-primarymain" />
                   Job Summary

@@ -117,7 +117,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       {/* Image */}
       {imageUrl && (
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
-          <figure className="overflow-hidden rounded-2xl shadow-2xl ring-1 ring-gray-900/5">
+          <figure className="overflow-hidden rounded-2xl shadow-xs ring-1 ring-gray-900/5">
             <Image
               src={imageUrl}
               alt={blog.title}

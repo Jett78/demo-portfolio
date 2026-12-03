@@ -86,7 +86,7 @@ const ContactPage = async () => {
           </div>
           {/* Contact Info Sidebar */}
           <div className="lg:col-span-2 space-y-6">
-            <div className="bg-primarymain rounded-2xl p-6 text-white shadow-xl">
+            <div className="bg-primarymain rounded-2xl p-6 text-white shadow-xs">
               <ContactInfo companyInfo={companyInfo} />
             </div>
           </div>

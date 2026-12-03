@@ -43,7 +43,7 @@ export default async function TeamMemberPage({ params }: PageProps) {
           Back to About
         </Link>
 
-        <div className="bg-white rounded-3xl shadow-sm ring-1 ring-gray-950/5 overflow-hidden">
+        <div className="bg-white rounded-3xl shadow-xs ring-1 ring-gray-950/5 overflow-hidden">
           <div className="grid gap-0 lg:grid-cols-2">
             {/* Profile Picture - Right Side (visually on larger screens) */}
             <div className="relative bg-gradient-to-br from-primarymain to-secondarymain p-12 lg:p-16 flex items-center justify-center order-1 lg:order-2">
@@ -54,10 +54,10 @@ export default async function TeamMemberPage({ params }: PageProps) {
                     alt={member.name}
                     width={288}
                     height={288}
-                    className="size-64 sm:size-72 rounded-2xl object-cover ring-4 ring-white/20 shadow-2xl"
+                    className="size-64 sm:size-72 rounded-2xl object-cover ring-4 ring-white/20 shadow-xs"
                   />
                 ) : (
-                  <div className="size-64 sm:size-72 rounded-2xl bg-white/10 flex items-center justify-center text-white font-bold text-7xl ring-4 ring-white/20 shadow-2xl">
+                  <div className="size-64 sm:size-72 rounded-2xl bg-white/10 flex items-center justify-center text-white font-bold text-7xl ring-4 ring-white/20 shadow-xs">
                     {member.name.charAt(0).toUpperCase()}
                   </div>
                 )}
@@ -67,7 +67,7 @@ export default async function TeamMemberPage({ params }: PageProps) {
                     href={member.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="absolute -bottom-3 -right-3 size-12 bg-green-500 rounded-xl flex items-center justify-center text-white shadow-lg hover:bg-green-600 transition-colors"
+                    className="absolute -bottom-3 -right-3 size-12 bg-green-500 rounded-xl flex items-center justify-center text-white shadow-xs hover:bg-green-600 transition-colors"
                   >
                     <MessageCircle className="size-6" />
                   </a>
