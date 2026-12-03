@@ -52,7 +52,7 @@ const features = [
 
 export default function FeaturesSection() {
   return (
-    <section className="relative py-24 sm:py-32 bg-gray-50">
+    <section className="relative sm:py-26 py-16 bg-gray-50">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

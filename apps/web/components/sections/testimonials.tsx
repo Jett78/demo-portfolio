@@ -13,7 +13,7 @@ export async function Testimonials() {
   const showSlider = testimonials.length >= 3;
 
   return (
-    <section className="relative overflow-hidden bg-muted/30 py-24 sm:py-32">
+    <section className="relative overflow-hidden bg-muted/30 py-16 sm:py-26">
       <div className="absolute inset-0 -z-10">
         <div className="absolute top-1/2 left-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primarymain/[0.03] blur-3xl" />
       </div>

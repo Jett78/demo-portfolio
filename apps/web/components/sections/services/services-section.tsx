@@ -9,7 +9,7 @@ export default async function ServicesSection() {
   if (services.length === 0) return null;
 
   return (
-    <section className="py-24 sm:py-32 bg-white">
+    <section className="py-16 sm:py-26 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <span className="inline-flex items-center gap-2 rounded-full bg-primarymain/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-primarymain ring-1 ring-inset ring-primarymain/20">

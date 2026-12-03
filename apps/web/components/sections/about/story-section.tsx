@@ -7,7 +7,7 @@ import { ArrowRight } from "lucide-react";
 
 export default function StorySection() {
   return (
-    <section className="py-24 sm:py-32">
+    <section className="sm:py-26 py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-16 lg:grid-cols-2 lg:items-center">
           <motion.div

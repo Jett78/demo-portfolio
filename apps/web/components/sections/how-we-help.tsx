@@ -21,7 +21,7 @@ const avatars = [
 
 export default function HowWeHelp() {
   return (
-    <section className="overflow-hidden py-24 sm:py-32">
+    <section className="overflow-hidden sm:py-26 py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-16 lg:grid-cols-2">
           {/* Photo collage */}

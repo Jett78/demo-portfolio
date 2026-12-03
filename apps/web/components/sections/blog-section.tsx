@@ -10,7 +10,7 @@ export default function BlogSection({ posts }: { posts: BlogType[] }) {
   if (posts.length === 0) return null;
 
   return (
-    <section id="blog" className="py-24 sm:py-32">
+    <section id="blog" className="sm:py-26 py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <PageHeader
           title="Latest Insights"

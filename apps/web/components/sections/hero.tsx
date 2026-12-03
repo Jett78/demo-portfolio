@@ -57,7 +57,7 @@ export function Hero({ countries, categories }: HeroProps) {
       />
       <div className="absolute -left-20 bottom-0 h-64 w-64 rounded-full bg-primarymain/10/60 blur-3xl" />
 
-      <div className="relative mx-auto max-w-7xl px-4 pt-36 pb-20 sm:px-6 sm:pt-40 lg:px-8 lg:pb-28">
+      <div className="relative mx-auto max-w-7xl px-4 pt-26 md:pt-36 pb-20 sm:px-6 sm:pt-40 lg:px-8 lg:pb-28">
         <div className="grid items-center gap-16 lg:grid-cols-[1.05fr_0.95fr]">
           {/* Left content */}
           <motion.div variants={container} initial="hidden" animate="show">
@@ -72,7 +72,7 @@ export function Hero({ countries, categories }: HeroProps) {
 
             <motion.h1
               variants={item}
-              className="mt-7 text-3xl font-extrabold leading-[1.3] tracking-tight capitalize text-textforeground sm:text-4xl xl:text-[2.8rem]"
+              className="mt-7 text-4xl font-extrabold leading-[1.3] tracking-tight capitalize text-textforeground sm:text-5xl xl:text-[2.8rem]"
             >
               Connecting Nepali talent with{" "}
               <span className="bg-linear-to-r from-primarymain to-secondarymain bg-clip-text text-transparent">

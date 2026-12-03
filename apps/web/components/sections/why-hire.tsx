@@ -39,7 +39,7 @@ const points = [
 
 export default function WhyHire() {
   return (
-    <section className="relative overflow-hidden bg-slate-950 py-24 sm:py-28">
+    <section className="relative overflow-hidden bg-slate-950 py-16 sm:py-26">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_80%_0%,rgba(37,99,235,0.25),transparent)]" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">

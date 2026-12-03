@@ -7,7 +7,7 @@ export default async function TeamSection() {
   if (teamMembers.length === 0) return null;
 
   return (
-    <section className="py-24 sm:py-32 bg-slate-50">
+    <section className="sm:py-26 py-16 bg-slate-50">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <span className="inline-flex items-center gap-2 rounded-full bg-primarymain/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-primarymain ring-1 ring-inset ring-primarymain/20">
