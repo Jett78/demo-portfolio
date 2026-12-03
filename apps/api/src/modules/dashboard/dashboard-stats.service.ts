@@ -12,7 +12,7 @@ export class DashboardStatsService {
   ) {}
 
   async getStats() {
-    const [blogsCount, testimonialsCount, inquiriesCount, usersCount] =
+    const [blogsCount, testimonialsCount, inquiriesCount, usersCount, servicesCount, teamCount, faqsCount, jobsCount, applicantsCount, newApplicantsCount, countriesCount] =
       await Promise.all([
         this.db
           .select({ count: sql<number>`count(*)` })
@@ -30,6 +30,35 @@ export class DashboardStatsService {
           .select({ count: sql<number>`count(*)` })
           .from(schema.user)
           .then((result) => Number(result[0].count)),
+        this.db
+          .select({ count: sql<number>`count(*)` })
+          .from(schema.services)
+          .then((result) => Number(result[0].count)),
+        this.db
+          .select({ count: sql<number>`count(*)` })
+          .from(schema.teamMembers)
+          .then((result) => Number(result[0].count)),
+        this.db
+          .select({ count: sql<number>`count(*)` })
+          .from(schema.faqs)
+          .then((result) => Number(result[0].count)),
+        this.db
+          .select({ count: sql<number>`count(*)` })
+          .from(schema.jobs)
+          .then((result) => Number(result[0].count)),
+        this.db
+          .select({ count: sql<number>`count(*)` })
+          .from(schema.applicants)
+          .then((result) => Number(result[0].count)),
+        this.db
+          .select({ count: sql<number>`count(*)` })
+          .from(schema.applicants)
+          .where(sql`${schema.applicants.status} = 'new'`)
+          .then((result) => Number(result[0].count)),
+        this.db
+          .select({ count: sql<number>`count(*)` })
+          .from(schema.jobCountries)
+          .then((result) => Number(result[0].count)),
       ]);
 
     return {
@@ -37,6 +66,13 @@ export class DashboardStatsService {
       testimonials: testimonialsCount,
       inquiries: inquiriesCount,
       users: usersCount,
+      services: servicesCount,
+      team: teamCount,
+      faqs: faqsCount,
+      jobs: jobsCount,
+      applicants: applicantsCount,
+      newApplicants: newApplicantsCount,
+      countries: countriesCount,
     };
   }
 }
